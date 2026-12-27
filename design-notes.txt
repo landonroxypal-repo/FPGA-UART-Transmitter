@@ -1,0 +1,51 @@
+Driver:
+    Consists of three modules:
+        - Driver FSM
+            -Portlist:
+                -Clk (input), 
+                -ResetN (input), 
+                -XMitGo (output),
+                -TxEmpty (input),
+                -TimerEnable (output),
+                -TimerPulse (intput),
+                -Ptr (output, 8 bits)
+        - Driver ROM
+            -Portlist:
+                -address (input),
+                -clock (input),
+                -q (output, 7 bits)
+        - Driver Timer
+            -Portlist:
+                -Clk (input)
+                -Enable (input)
+                -ClrN (input)
+                -Pulse (output)
+    Driver ROM has 256 words (1 word for 1 byte) and an 8 bit output bus.
+    Need to accommodate 104 bit, 13 byte phrase, so this is more 
+    than sufficient.
+Transmitter:
+    Consists of three modules:
+        - Transmitter FSM
+            -Portlist:
+                -Clk (input), 
+                -ResetN (input), 
+                -XMitGo (input),
+                -TxEmpty (output),
+                -TimerEnable (output),
+                -TimerPulse (intput),
+                -Word (input, 8 bits) <- this is a WORD of memory, not an actual word!!!
+        - Baud Timer
+            -Portlist:
+                -Clk (input)
+                -Enable (input)
+                -ClrN (input)
+                -Pulse (output)
+        - Shift Register (FIFO Queue)   
+            -Portlist:
+                -load (input)
+                -data (input, 7 bits MSB on left)
+                -clock (input)
+                -enable (input)
+                -shiftin (input)
+                -adr (input) 
+                -shiftout (output)
