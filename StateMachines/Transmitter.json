@@ -1,0 +1,161 @@
+{
+  "nodes": [
+    {
+      "x": 253,
+      "y": 336,
+      "text": "Init",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 419,
+      "y": 266,
+      "text": "Idle",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 637,
+      "y": 131,
+      "text": "Start Bit",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 868,
+      "y": 266,
+      "text": "Transmit Bit",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 868,
+      "y": 565,
+      "text": "Pop queue",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 419,
+      "y": 565,
+      "text": "Stop Bit",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 535,
+      "y": 336,
+      "text": "TxEmpty=1, 0 elsewhere",
+      "isAcceptState": false,
+      "textOnly": true
+    }
+  ],
+  "links": [
+    {
+      "type": "StartLink",
+      "node": 0,
+      "text": "Reset",
+      "deltaX": -167,
+      "deltaY": 0
+    },
+    {
+      "type": "Link",
+      "nodeA": 0,
+      "nodeB": 1,
+      "text": "",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.550434286438851,
+      "perpendicularPart": -24.5816811930305
+    },
+    {
+      "type": "SelfLink",
+      "node": 1,
+      "text": "XMitGo = 0",
+      "anchorAngle": -2.36933849593229
+    },
+    {
+      "type": "Link",
+      "nodeA": 1,
+      "nodeB": 2,
+      "text": "XMitGo=1",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.738923512747876,
+      "perpendicularPart": -34.7982627940594
+    },
+    {
+      "type": "SelfLink",
+      "node": 2,
+      "text": "Less than 1 baud bit elapsed",
+      "anchorAngle": -0.524795771650107
+    },
+    {
+      "type": "Link",
+      "nodeA": 2,
+      "nodeB": 3,
+      "text": "1 baud bit elapsed",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.779796612867918,
+      "perpendicularPart": -14.6099117513936
+    },
+    {
+      "type": "SelfLink",
+      "node": 3,
+      "text": "Less than 1 baud bit elapsed",
+      "anchorAngle": 0
+    },
+    {
+      "type": "Link",
+      "nodeA": 3,
+      "nodeB": 4,
+      "text": "1 baud bit elapsed",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.532283161186112,
+      "perpendicularPart": -40.7666669394992
+    },
+    {
+      "type": "Link",
+      "nodeA": 4,
+      "nodeB": 3,
+      "text": "queue not empty",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.555614719026338,
+      "perpendicularPart": -33.7135692890485
+    },
+    {
+      "type": "Link",
+      "nodeA": 4,
+      "nodeB": 5,
+      "text": "queue empty",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.468459476415901,
+      "perpendicularPart": -25.888846282366
+    },
+    {
+      "type": "Link",
+      "nodeA": 5,
+      "nodeB": 1,
+      "text": "More than 1 bit elapsed",
+      "lineAngleAdjust": 0,
+      "parallelPart": 0.542041512318457,
+      "perpendicularPart": -64.1894370150388
+    },
+    {
+      "type": "SelfLink",
+      "node": 5,
+      "text": "Less than 1 baud bit elapsed",
+      "anchorAngle": -3.14159265358979
+    },
+    {
+      "type": "Link",
+      "nodeA": 6,
+      "nodeB": 1,
+      "text": "",
+      "lineAngleAdjust": 0,
+      "parallelPart": 0.5,
+      "perpendicularPart": 0
+    }
+  ],
+  "nodeRadius": 60,
+  "canvasWidth": 1250,
+  "canvasHeight": 750
+}

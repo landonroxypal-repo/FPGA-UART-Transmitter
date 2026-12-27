@@ -1,0 +1,149 @@
+{
+  "nodes": [
+    {
+      "x": 287,
+      "y": 146,
+      "text": "Init",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 485,
+      "y": 178,
+      "text": "Load Data",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 872,
+      "y": 278,
+      "text": "Transmit",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 416,
+      "y": 598,
+      "text": "Wait 1s",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 642,
+      "y": 463,
+      "text": "Inc ptr",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 241,
+      "y": 392,
+      "text": "Reset ptr",
+      "isAcceptState": false,
+      "textOnly": false
+    },
+    {
+      "x": 724,
+      "y": 87,
+      "text": "XMitGo",
+      "isAcceptState": false,
+      "textOnly": false
+    }
+  ],
+  "links": [
+    {
+      "type": "Link",
+      "nodeA": 0,
+      "nodeB": 1,
+      "text": "",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.496337311276954,
+      "perpendicularPart": -22.3096357500967
+    },
+    {
+      "type": "SelfLink",
+      "node": 2,
+      "text": "TxEmpty = 0",
+      "anchorAngle": -0.718829999621625
+    },
+    {
+      "type": "SelfLink",
+      "node": 3,
+      "text": "Increment wait count",
+      "anchorAngle": 0.621765401951492
+    },
+    {
+      "type": "StartLink",
+      "node": 0,
+      "text": "Reset",
+      "deltaX": -147,
+      "deltaY": 0
+    },
+    {
+      "type": "Link",
+      "nodeA": 2,
+      "nodeB": 4,
+      "text": "TxEmpty = 1",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.361337084836993,
+      "perpendicularPart": -68.81572992639
+    },
+    {
+      "type": "Link",
+      "nodeA": 4,
+      "nodeB": 3,
+      "text": "Is end of message",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.622379237981556,
+      "perpendicularPart": -37.5944992488295
+    },
+    {
+      "type": "Link",
+      "nodeA": 3,
+      "nodeB": 5,
+      "text": "",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.610751392862521,
+      "perpendicularPart": -38.7164274274897
+    },
+    {
+      "type": "Link",
+      "nodeA": 4,
+      "nodeB": 1,
+      "text": "Is not end of message",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.643351794905259,
+      "perpendicularPart": -66.2337820182234
+    },
+    {
+      "type": "Link",
+      "nodeA": 5,
+      "nodeB": 1,
+      "text": "",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.352705952284456,
+      "perpendicularPart": -63.8774568735805
+    },
+    {
+      "type": "Link",
+      "nodeA": 1,
+      "nodeB": 6,
+      "text": "",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.5413643679584,
+      "perpendicularPart": -34.0316150560841
+    },
+    {
+      "type": "Link",
+      "nodeA": 6,
+      "nodeB": 2,
+      "text": "",
+      "lineAngleAdjust": 3.14159265358979,
+      "parallelPart": 0.64242072249971,
+      "perpendicularPart": -35.2865379530995
+    }
+  ],
+  "nodeRadius": 46,
+  "canvasWidth": 1250,
+  "canvasHeight": 750
+}

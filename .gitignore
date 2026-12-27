@@ -1,0 +1,78 @@
+# ==========================================
+# Quartus Prime / Quartus II
+# ==========================================
+
+# Generated databases and build folders
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+hc_output/
+simulation/
+timing/
+*_sim/
+
+# Compilation reports, logs, and workspace files
+*.rpt
+*.smsg
+*.summary
+*.done
+*.eqn
+*.pin
+*.jdi
+*.qws
+*.qar
+*.qarlog
+*.qmsg
+*.ddb
+*.echo
+*.flock
+*_dump.txt
+PLLJ_PLLSPE_INFO.txt
+
+# Programming files (uncomment if you want to track release binaries)
+*.sof
+*.pof
+*.rbf
+*.jam
+*.jbc
+
+# ==========================================
+# ModelSim / QuestaSim
+# ==========================================
+
+# Working libraries and temporary directories
+work/
+[_@]*
+cov*/
+
+# Compilation and simulation outputs
+*.mti
+*.dat
+*.dbs
+*.psm
+*.cmp
+*.bsf
+*.vho
+*.sdo
+*.xrf
+*.sft
+wlf*
+*.wlf
+*.vstf
+*.ucdb
+transcript*
+modelsim.ini
+sc_dpiheader.h
+vsim.dbg
+
+# ==========================================
+# General / Editor Backups
+# ==========================================
+*.bak
+*.tmp
+*.html
+*.jpg
+*~
+.*.swp
+

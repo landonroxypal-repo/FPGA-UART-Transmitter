@@ -1,0 +1,47 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+<svg width="974" height="641" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="198.5" cy="107.5" rx="46" ry="46"/>
+	<text x="184.5" y="113.5" font-family="Times New Roman" font-size="20">Init</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="396.5" cy="139.5" rx="46" ry="46"/>
+	<text x="354.5" y="145.5" font-family="Times New Roman" font-size="20">Load Data</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="783.5" cy="239.5" rx="46" ry="46"/>
+	<text x="747.5" y="245.5" font-family="Times New Roman" font-size="20">Transmit</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="327.5" cy="559.5" rx="46" ry="46"/>
+	<text x="297.5" y="565.5" font-family="Times New Roman" font-size="20">Wait 1s</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="553.5" cy="424.5" rx="46" ry="46"/>
+	<text x="527.5" y="430.5" font-family="Times New Roman" font-size="20">Inc ptr</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="152.5" cy="353.5" rx="46" ry="46"/>
+	<text x="116.5" y="359.5" font-family="Times New Roman" font-size="20">Reset ptr</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="635.5" cy="48.5" rx="46" ry="46"/>
+	<text x="601.5" y="54.5" font-family="Times New Roman" font-size="20">XMitGo</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 243.683,99.262 A 236.54,236.54 0 0 1 356.213,117.448"/>
+	<polygon fill="black" stroke-width="1" points="356.213,117.448 350.819,109.708 346.892,118.905"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 801.069,197.182 A 34.5,34.5 0 1 1 827.776,227.704"/>
+	<text x="866.5" y="162.5" font-family="Times New Roman" font-size="20">TxEmpty = 0</text>
+	<polygon fill="black" stroke-width="1" points="827.776,227.704 836.195,231.96 835.291,222.001"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 372.711,566.95 A 34.5,34.5 0 1 1 349.087,599.917"/>
+	<text x="417.5" y="639.5" font-family="Times New Roman" font-size="20">Increment wait count</text>
+	<polygon fill="black" stroke-width="1" points="349.087,599.917 346.864,609.085 356.354,605.932"/>
+	<polygon stroke="black" stroke-width="1" points="51.5,107.5 152.5,107.5"/>
+	<text x="2.5" y="113.5" font-family="Times New Roman" font-size="20">Reset</text>
+	<polygon fill="black" stroke-width="1" points="152.5,107.5 144.5,102.5 144.5,112.5"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 779.163,285.176 A 185.076,185.076 0 0 1 599.044,430.054"/>
+	<polygon fill="black" stroke-width="1" points="599.044,430.054 607.059,435.031 607.03,425.031"/>
+	<text x="719.5" y="410.5" font-family="Times New Roman" font-size="20">TxEmpty = 1</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 529.807,463.845 A 237.61,237.61 0 0 1 373.375,557.289"/>
+	<polygon fill="black" stroke-width="1" points="373.375,557.289 382.013,561.081 380.569,551.186"/>
+	<text x="465.5" y="547.5" font-family="Times New Roman" font-size="20">Is end of message</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 284.798,542.578 A 245.502,245.502 0 0 1 162.297,398.376"/>
+	<polygon fill="black" stroke-width="1" points="162.297,398.376 159.963,407.517 169.49,404.479"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 510.305,408.925 A 221.471,221.471 0 0 1 386.583,184.334"/>
+	<polygon fill="black" stroke-width="1" points="386.583,184.334 380.706,191.714 390.641,192.85"/>
+	<text x="232.5" y="334.5" font-family="Times New Roman" font-size="20">Is not end of message</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 159.304,308.087 A 225.302,225.302 0 0 1 350.587,140.322"/>
+	<polygon fill="black" stroke-width="1" points="350.587,140.322 342.046,136.316 343.243,146.244"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 428.594,106.632 A 255.816,255.816 0 0 1 589.674,45.3"/>
+	<polygon fill="black" stroke-width="1" points="589.674,45.3 581.574,40.463 581.776,50.461"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 677.611,66.782 A 210.519,210.519 0 0 1 776.311,194.158"/>
+	<polygon fill="black" stroke-width="1" points="776.311,194.158 779.028,185.123 769.381,187.757"/>
+</svg>

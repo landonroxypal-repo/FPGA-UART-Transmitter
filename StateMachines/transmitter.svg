@@ -1,0 +1,55 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+<svg width="1201" height="589" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="218.5" cy="298.5" rx="60" ry="60"/>
+	<text x="204.5" y="304.5" font-family="Times New Roman" font-size="20">Init</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="384.5" cy="228.5" rx="60" ry="60"/>
+	<text x="368.5" y="234.5" font-family="Times New Roman" font-size="20">Idle</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="602.5" cy="93.5" rx="60" ry="60"/>
+	<text x="568.5" y="99.5" font-family="Times New Roman" font-size="20">Start Bit</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="833.5" cy="228.5" rx="60" ry="60"/>
+	<text x="783.5" y="234.5" font-family="Times New Roman" font-size="20">Transmit Bit</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="833.5" cy="527.5" rx="60" ry="60"/>
+	<text x="791.5" y="533.5" font-family="Times New Roman" font-size="20">Pop queue</text>
+	<ellipse stroke="black" stroke-width="1" fill="none" cx="384.5" cy="527.5" rx="60" ry="60"/>
+	<text x="351.5" y="533.5" font-family="Times New Roman" font-size="20">Stop Bit</text>
+	<text x="399.5" y="304.5" font-family="Times New Roman" font-size="20">TxEmpty=1, 0 elsewhere</text>
+	<polygon stroke="black" stroke-width="1" points="51.5,298.5 158.5,298.5"/>
+	<text x="2.5" y="304.5" font-family="Times New Roman" font-size="20">Reset</text>
+	<polygon fill="black" stroke-width="1" points="158.5,298.5 150.5,293.5 150.5,303.5"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 261.525,257.099 A 175.888,175.888 0 0 1 324.821,230.408"/>
+	<polygon fill="black" stroke-width="1" points="324.821,230.408 315.979,227.119 317.99,236.915"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 327.653,210.052 A 45,45 0 1 1 364.564,172.157"/>
+	<text x="183.5" y="125.5" font-family="Times New Roman" font-size="20">XMitGo = 0</text>
+	<polygon fill="black" stroke-width="1" points="364.564,172.157 368.137,163.426 358.281,165.12"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 413.113,175.997 A 208.838,208.838 0 0 1 542.747,95.719"/>
+	<polygon fill="black" stroke-width="1" points="542.747,95.719 533.979,92.238 535.777,102.075"/>
+	<text x="376.5" y="114.5" font-family="Times New Roman" font-size="20">XMitGo=1</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 635.629,43.757 A 45,45 0 1 1 662.134,89.538"/>
+	<text x="725.5" y="19.5" font-family="Times New Roman" font-size="20">Less than 1 baud bit elapsed</text>
+	<polygon fill="black" stroke-width="1" points="662.134,89.538 669.575,95.338 670.608,85.392"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 660.035,110.353 A 434.487,434.487 0 0 1 790.577,186.644"/>
+	<polygon fill="black" stroke-width="1" points="790.577,186.644 787.714,177.655 781.243,185.279"/>
+	<text x="733.5" y="133.5" font-family="Times New Roman" font-size="20">1 baud bit elapsed</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 887.094,202.05 A 45,45 0 1 1 887.094,254.95"/>
+	<text x="973.5" y="234.5" font-family="Times New Roman" font-size="20">Less than 1 baud bit elapsed</text>
+	<polygon fill="black" stroke-width="1" points="887.094,254.95 890.627,263.698 896.505,255.608"/>
+	<path stroke="black" stroke-width="1" fill="none" d="M 858.588,282.888 A 293.523,293.523 0 0 1 858.588,473.112"/>
+	<polygon fill="black" stroke-width="1" points="858.588,473.112 865.911,467.164 856.45,463.923"/>
+	<text x="879.5" y="383.5" font-family="Times New Roman" font-size="20">1 baud bit elapsed</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 812.297,471.452 A 344.63,344.63 0 0 1 812.297,284.548"/>
+	<polygon fill="black" stroke-width="1" points="812.297,284.548 805.315,290.892 814.941,293.604"/>
+	<text x="661.5" y="384.5" font-family="Times New Roman" font-size="20">queue not empty</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 774.705,539.418 A 982.57,982.57 0 0 1 443.295,539.418"/>
+	<polygon fill="black" stroke-width="1" points="443.295,539.418 450.337,545.695 452.024,535.838"/>
+	<text x="557.5" y="574.5" font-family="Times New Roman" font-size="20">queue empty</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 347.403,480.614 A 205.345,205.345 0 0 1 347.403,275.386"/>
+	<polygon fill="black" stroke-width="1" points="347.403,275.386 339.074,279.817 347.736,284.814"/>
+	<text x="126.5" y="384.5" font-family="Times New Roman" font-size="20">More than 1 bit elapsed</text>
+	<path stroke="black" stroke-width="1" fill="none" d="M 330.906,553.95 A 45,45 0 1 1 330.906,501.05"/>
+	<text x="18.5" y="533.5" font-family="Times New Roman" font-size="20">Less than 1 baud bit elapsed</text>
+	<polygon fill="black" stroke-width="1" points="330.906,501.05 327.373,492.302 321.495,500.392"/>
+	<polygon stroke="black" stroke-width="1" points="449.129,267.5 435.871,259.5"/>
+	<polygon fill="black" stroke-width="1" points="435.871,259.5 440.137,267.914 445.304,259.352"/>
+</svg>
