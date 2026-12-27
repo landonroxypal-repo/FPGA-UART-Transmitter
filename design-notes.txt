@@ -1,5 +1,11 @@
 Driver:
-    Consists of three modules:
+    -Portlist:
+        -Clk (input)
+        -ResetN (input)
+        -TxData (output)
+        -XMitGo (output)
+        -TxEmpty (input) 
+    Composed of three modules:
         - Driver FSM
             -Portlist:
                 -Clk (input), 
@@ -24,7 +30,14 @@ Driver:
     Need to accommodate 104 bit, 13 byte phrase, so this is more 
     than sufficient.
 Transmitter:
-    Consists of three modules:
+    -Portlist:
+        -Clk (input)
+        -ResetN (input)
+        -TxData (input)
+        -XMitGo (input)
+        -TxEmpty (output)
+        -TxOut (output) 
+    Composed of three modules:
         - Transmitter FSM
             -Portlist:
                 -Clk (input), 
