@@ -82,12 +82,12 @@ module ROM (
 				.wren_b (1'b0));
 	defparam
 		altsyncram_component.address_aclr_a = "NONE",
-		altsyncram_component.clock_enable_input_a = "BYPASS",
+		altsyncram_component.clock_enable_input_a = "BYPASS", 
 		altsyncram_component.clock_enable_output_a = "BYPASS",
 `ifdef NO_PLI
-		altsyncram_component.init_file = "../../../Users/lando/OneDrive/Documents/UWT/Quarters/2025-2026 Year/Spring Quarter 2026-2027/TCES-330-Digital-System-Design/UARTLab/MemoryFiles/MEM.rif"
+		altsyncram_component.init_file = "../../../Users/lando/OneDrive/Documents/GitHub/FPGA-UART-Transmitter/MemoryFiles/MEM.rif"
 `else
-		altsyncram_component.init_file = "../../../Users/lando/OneDrive/Documents/UWT/Quarters/2025-2026 Year/Spring Quarter 2026-2027/TCES-330-Digital-System-Design/UARTLab/MemoryFiles/MEM.hex"
+		altsyncram_component.init_file = "../../../Users/lando/OneDrive/Documents/GitHub/FPGA-UART-Transmitter/MemoryFiles/MEM.hex"
 `endif
 ,
 		altsyncram_component.intended_device_family = "Cyclone V",
@@ -125,7 +125,7 @@ endmodule
 // Retrieval info: PRIVATE: JTAG_ENABLED NUMERIC "1"
 // Retrieval info: PRIVATE: JTAG_ID STRING "MEM"
 // Retrieval info: PRIVATE: MAXIMUM_DEPTH NUMERIC "64"
-// Retrieval info: PRIVATE: MIFfilename STRING "../../../Users/lando/OneDrive/Documents/UWT/Quarters/2025-2026 Year/Spring Quarter 2026-2027/TCES-330-Digital-System-Design/UARTLab/MemoryFiles/MEM.hex"
+// Retrieval info: PRIVATE: MIFfilename STRING "../../../Users/lando/OneDrive/Documents/GitHub/FPGA-UART-Transmitter/MemoryFiles/MEM.hex"
 // Retrieval info: PRIVATE: NUMWORDS_A NUMERIC "256"
 // Retrieval info: PRIVATE: RAM_BLOCK_TYPE NUMERIC "0"
 // Retrieval info: PRIVATE: RegAddr NUMERIC "1"
@@ -140,7 +140,7 @@ endmodule
 // Retrieval info: CONSTANT: ADDRESS_ACLR_A STRING "NONE"
 // Retrieval info: CONSTANT: CLOCK_ENABLE_INPUT_A STRING "BYPASS"
 // Retrieval info: CONSTANT: CLOCK_ENABLE_OUTPUT_A STRING "BYPASS"
-// Retrieval info: CONSTANT: INIT_FILE STRING "../../../Users/lando/OneDrive/Documents/UWT/Quarters/2025-2026 Year/Spring Quarter 2026-2027/TCES-330-Digital-System-Design/UARTLab/MemoryFiles/MEM.hex"
+// Retrieval info: CONSTANT: INIT_FILE STRING "../../../Users/lando/OneDrive/Documents/GitHub/FPGA-UART-Transmitter/MemoryFiles/MEM.hex"
 // Retrieval info: CONSTANT: INTENDED_DEVICE_FAMILY STRING "Cyclone V"
 // Retrieval info: CONSTANT: LPM_HINT STRING "ENABLE_RUNTIME_MOD=YES,INSTANCE_NAME=MEM"
 // Retrieval info: CONSTANT: LPM_TYPE STRING "altsyncram"

@@ -19,7 +19,7 @@ Driver:
             -Portlist:
                 -address (input),
                 -clock (input),
-                -q (output, 7 bits)
+                -q (output, 8 bits)
         - Driver Timer
             -Portlist:
                 -Clk (input)
