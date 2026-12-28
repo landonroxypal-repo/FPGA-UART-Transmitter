@@ -13,7 +13,7 @@ Driver:
                 -XMitGo (output),
                 -TxEmpty (input),
                 -TimerEnable (output),
-                -TimerPulse (intput),
+                -TimerPulse (input),
                 -Ptr (output, 8 bits)
         - Driver ROM
             -Portlist:
@@ -56,7 +56,7 @@ Transmitter:
         - Shift Register (FIFO Queue)   
             -Portlist:
                 -load (input)
-                -data (input, 7 bits MSB on left)
+                -data (input, 8 bits MSB on left)
                 -clock (input)
                 -enable (input)
                 -shiftin (input)
