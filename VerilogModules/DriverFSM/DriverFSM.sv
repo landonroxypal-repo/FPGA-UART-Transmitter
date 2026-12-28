@@ -113,7 +113,7 @@ module DriverFSM #(
 					end
 				end
 				IncPtr: begin
-					if (Ptr <= PHRASE_SIZE) begin
+					if (Ptr < PHRASE_SIZE - 1) begin
 						NextState = LoadData;
 					end else begin
 						NextState = Wait1s;
@@ -239,7 +239,7 @@ module DriverFSM_tb();
 			TxEmpty = 0;
 		end
 
-		Ptr = 8'd20;
+		Ptr = 8'd15;
 
 		WaitCycles(10);
 
