@@ -26,6 +26,12 @@ Driver:
                 -Enable (input)
                 -ClrN (input)
                 -Pulse (output)
+        - 8 Bit Counter
+            -Portlist:
+                -Clk (input)
+                -Up (input)
+                -Clr (input)
+                -Q (output)
     Driver ROM has 256 words (1 word for 1 byte) and an 8 bit output bus.
     Need to accommodate 104 bit, 13 byte phrase, so this is more 
     than sufficient.
