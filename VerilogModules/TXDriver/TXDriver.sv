@@ -9,18 +9,24 @@
 /*
  * The TXDriver module
  *
- * TBD
+ * Clk is the system clock
+ * ResetN is the active-low reset, forces the FSM back to Init
+ * TxData is the 8-bytes of the next data frame or the currently being transmitted data frame
+ * XMitGo tells the transmitter FSM to begin transmitting the current byte
+ * TxEmpty is asserted by the transmitter FSM when it is done transmitting the current byte
  */
+
+ `timescale 1 ps / 1 ps
 module TXDriver #(
 	parameter int PHRASE_SIZE = 16
 ) (
-	Clk
-	ResetN
-	TxData
-	XMitGo
+	Clk,
+	ResetN,
+	TxData,
+	XMitGo,
 	TxEmpty);
 
-	input Clk, ResetN, TxEmpty
+	input Clk, ResetN, TxEmpty;
 	output logic XMitGo;
 	output logic [7:0] TxData;
 
@@ -36,10 +42,12 @@ module TXDriver #(
 		.TimerPulse(TimerPulse),
 		.IncrementPtr(IncrementPtr),
 		.ResetPtr(ResetPtr),
-		.Ptr(Address),
+		.Ptr(Address)//,
+		// .CurrentState(),
+		// .NextState()
 	);
 
-	nBitCounter #(.n(16)) addressCounter (
+	nBitCounter #(.n(8)) addressCounter (
 		.Up(IncrementPtr), 
 		.Clk(Clk), 
 		.Clr(ResetPtr), 
@@ -50,7 +58,7 @@ module TXDriver #(
 		.Clk(Clk), 
 		.Enable(TimerEnable), 
 		.ClrN(ResetN), 
-		.Pulse(TimerPulse),
+		.Pulse(TimerPulse)
 	);
 
 	ROM phraseMemory (
@@ -72,12 +80,12 @@ module TXDriver_tb();
 		#(CLK_CYCLE_TIME / 2) Clk = 1;
 	end
 
-	DriverFSM DUT (
-		Clk
-		ResetN
-		TxData
-		XMitGo
-		TxEmpty
+	TXDriver DUT (
+		.Clk(Clk),
+		.ResetN(ResetN),
+		.TxData(TxData),
+		.XMitGo(XMitGo),
+		.TxEmpty(TxEmpty)
 	);
 
 	// Wait n clock cycles
@@ -89,8 +97,8 @@ module TXDriver_tb();
 
 	initial begin
 		$timeformat(-12, 0, "", 5);
-		$display("Time\tClk\TxData\tXMitGo\tTxEmpty");
-		$monitor("%t\t%b\t%b\t%b\t%b\t%b\t%b\t%h\t%h\t%h",
+		$display("Time\t\tClk\t\tResetN\t\tTxData\t\tXMitGo\t\tTxEmpty");
+		$monitor("%t\t\t%b\t\t%b\t\t%h\t\t%b\t\t%b",
 			$realtime, 		
 			Clk,
 			ResetN,
@@ -98,7 +106,14 @@ module TXDriver_tb();
 			XMitGo,
 			TxEmpty);
 
-		WaitCycles(500);
+		ResetN = 0;
+		TxEmpty = 1;
+
+		WaitCycles(1);
+
+		ResetN = 1;
+
+		WaitCycles(100);
 		//  
 
 		// assert(PC_clr) 

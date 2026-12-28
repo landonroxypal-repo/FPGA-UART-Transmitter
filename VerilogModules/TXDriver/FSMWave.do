@@ -2,7 +2,7 @@ onerror {resume}
 quietly WaveActivateNextPane {} 0
 add wave -noupdate /TXDriver_tb/Clk
 add wave -noupdate /TXDriver_tb/ResetN
-add wave -noupdate /TXDriver_tb/TxData
+add wave -noupdate -hex /TXDriver_tb/TxData
 add wave -noupdate /TXDriver_tb/XMitGo
 add wave -noupdate /TXDriver_tb/TxEmpty
 TreeUpdate [SetDefaultTree]
