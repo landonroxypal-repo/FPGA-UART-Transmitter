@@ -5,6 +5,7 @@ add wave -noupdate /TXDriver_tb/ResetN
 add wave -noupdate -hex /TXDriver_tb/TxData
 add wave -noupdate /TXDriver_tb/XMitGo
 add wave -noupdate /TXDriver_tb/TxEmpty
+add wave -noupdate -hex /TXDriver_tb/DUT/Address
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0

@@ -18,7 +18,8 @@
 
  `timescale 1 ps / 1 ps
 module TXDriver #(
-	parameter int PHRASE_SIZE = 16
+	parameter int PHRASE_SIZE = 16,
+	parameter int TIMER_RELOAD_VALUE = 50_000_000
 ) (
 	Clk,
 	ResetN,
@@ -54,7 +55,7 @@ module TXDriver #(
 		.Q(Address)
 	);
 
-	Timer oneSecondtimer (
+	Timer #(.N(TIMER_RELOAD_VALUE)) oneSecondtimer (
 		.Clk(Clk), 
 		.Enable(TimerEnable), 
 		.ClrN(ResetN), 
@@ -73,6 +74,7 @@ module TXDriver_tb();
 	logic [7:0] TxData;
 
     localparam CLK_CYCLE_TIME = 20;
+	localparam CYCLE_COUNT = 500;
 
     // Initialize the clock
 	always begin
@@ -80,7 +82,7 @@ module TXDriver_tb();
 		#(CLK_CYCLE_TIME / 2) Clk = 1;
 	end
 
-	TXDriver DUT (
+	TXDriver #(.TIMER_RELOAD_VALUE(10)) DUT (
 		.Clk(Clk),
 		.ResetN(ResetN),
 		.TxData(TxData),
@@ -113,7 +115,7 @@ module TXDriver_tb();
 
 		ResetN = 1;
 
-		WaitCycles(100);
+		WaitCycles(CYCLE_COUNT);
 		//  
 
 		// assert(PC_clr) 
