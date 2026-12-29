@@ -53,7 +53,9 @@ module UARTXMIT #(
 		.IncrementCounter(IncrementCounter),
 		.ResetCounter(ResetCounter),
 		.ShiftCount(ShiftCount),
-		.LatchShiftReg(LatchShiftReg)//,
+		.LatchShiftReg(LatchShiftReg),
+		.EnableShiftReg(EnableShiftReg)
+		//,
 		// CurrentState_out,
 		// NextState_out
 	);
@@ -76,7 +78,7 @@ module UARTXMIT #(
 		.aclr(~ResetN),
 		.clock(Clk),
 		.data(TxData),
-		.enable(1'b1),
+		.enable(EnableShiftReg),
 		.load(LatchShiftReg),
 		.shiftin(1'b0),
 		.shiftout(ShiftRegInput),

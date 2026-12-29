@@ -12,6 +12,7 @@ add wave -noupdate -hex /TransmitterFSM_tb/ShiftCount
 add wave -noupdate /TransmitterFSM_tb/IncrementCounter
 add wave -noupdate /TransmitterFSM_tb/ResetCounter
 add wave -noupdate /TransmitterFSM_tb/LatchShiftReg
+add wave -noupdate /TransmitterFSM_tb/EnableShiftReg
 add wave -noupdate /TransmitterFSM_tb/CurrentState
 add wave -noupdate /TransmitterFSM_tb/NextState
 TreeUpdate [SetDefaultTree]

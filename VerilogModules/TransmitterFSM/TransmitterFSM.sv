@@ -48,12 +48,13 @@ module TransmitterFSM #(
 	ResetCounter,
 	ShiftCount,
 	LatchShiftReg,
+	EnableShiftReg,
 	CurrentState_out,
 	NextState_out);
 
 	input Clk, ResetN, TimerPulse, ShiftRegInput, XMitGo;
 	input [2:0] ShiftCount;
-	output logic TimerEnable, TxOut, TxEmpty, IncrementCounter, ResetCounter, LatchShiftReg;
+	output logic TimerEnable, TxOut, TxEmpty, IncrementCounter, ResetCounter, LatchShiftReg, EnableShiftReg;
 
 	state CurrentState, NextState;
 
@@ -70,6 +71,7 @@ module TransmitterFSM #(
 		ResetCounter = 0;
 		IncrementCounter = 0;
 		LatchShiftReg = 0;
+		EnableShiftReg = 0;
 
 		case(CurrentState)
 			Init: begin
@@ -84,6 +86,7 @@ module TransmitterFSM #(
 				TxOut = 0;
 				TimerEnable = 1;
 				LatchShiftReg = 1;
+				EnableShiftReg = 1;
 			end
 			TransmitBit: begin
 				TxOut = ShiftRegInput;
@@ -93,6 +96,7 @@ module TransmitterFSM #(
 				TxOut = ShiftRegInput;
 				TimerEnable = 1;
 				IncrementCounter = 1;
+				EnableShiftReg = 1;
 			end
 			StopBit: begin
 				TxOut = 1;
@@ -158,7 +162,7 @@ module TransmitterFSM #(
 endmodule
 
 module TransmitterFSM_tb();
-	logic Clk, ResetN, TimerEnable, TxOut, IncrementCounter, ResetCounter, LatchShiftReg;
+	logic Clk, ResetN, TimerEnable, TxOut, IncrementCounter, ResetCounter, LatchShiftReg, EnableShiftReg;
 
 	state CurrentState, NextState;
 
@@ -195,6 +199,7 @@ module TransmitterFSM_tb();
 		ResetCounter,
 		ShiftCount,
 		LatchShiftReg,
+		EnableShiftReg,
 		CurrentState,
 		NextState
 	);
