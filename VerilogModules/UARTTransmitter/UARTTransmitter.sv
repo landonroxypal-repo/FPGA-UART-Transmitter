@@ -12,7 +12,7 @@
   */
 module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
     input [9:0] SW;
-    output [0:0] GPIO;
+    output [1:1] GPIO;
 	input KEY0;
 	input CLOCK_50;
 	
@@ -61,5 +61,5 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
         .TxOut(TxOut)
     );
 
-    assign GPIO[0] = TxOut;
+    assign GPIO[1] = TxOut;
 endmodule
