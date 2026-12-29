@@ -19,7 +19,7 @@
 
  `timescale 1 ps / 1 ps
 module UARTXMIT #(
-	parameter int BAUD_RATE = 38_400
+	parameter int BAUD_RATE = 38_400,
 	parameter int CLOCK_FREQ = 50_000_000
 ) (
 	Clk,
@@ -36,6 +36,10 @@ module UARTXMIT #(
 
 	logic TimerEnable, TimerPulse, ShiftRegInput, LatchShiftReg;
 
+	logic [2:0] ShiftCount; 
+
+	localparam baudTimerReloadValue = int'($floor(CLOCK_FREQ/BAUD_RATE));
+
 	TransmitterFSM FSM (
 		.Clk(Clk), 
 		.ResetN(ResetN), 
@@ -48,7 +52,7 @@ module UARTXMIT #(
 		.IncrementCounter(IncrementCounter),
 		.ResetCounter(ResetCounter),
 		.ShiftCount(ShiftCount),
-		.LatchShiftReg(LatchShiftReg),
+		.LatchShiftReg(LatchShiftReg)//,
 		// CurrentState_out,
 		// NextState_out
 	);
@@ -60,7 +64,7 @@ module UARTXMIT #(
 		.Q(ShiftCount)
 	);
 
-	Timer #(.N($floor(CLOCK_FREQ/BAUD_RATE))) baudTimer (
+	Timer #(.N(baudTimerReloadValue)) baudTimer (
 		.Clk(Clk), 
 		.Enable(TimerEnable), 
 		.ClrN(ResetN), 
@@ -79,8 +83,8 @@ module UARTXMIT #(
 
 endmodule
 
-module TXDriver_tb();
-	logic XMitGo, Clk, ResetN, TxEmpty;
+module UARTXMIT_tb();
+	logic XMitGo, Clk, ResetN, TxEmpty, TxOut;
 	logic [7:0] TxData;
 
     localparam CLK_CYCLE_TIME = 20;
@@ -92,12 +96,13 @@ module TXDriver_tb();
 		#(CLK_CYCLE_TIME / 2) Clk = 1;
 	end
 
-	TXDriver #(.TIMER_RELOAD_VALUE(10)) DUT (
+	UARTXMIT #(.BAUD_RATE(2), .CLOCK_FREQ(10)) DUT (
 		.Clk(Clk),
 		.ResetN(ResetN),
 		.TxData(TxData),
 		.XMitGo(XMitGo),
-		.TxEmpty(TxEmpty)
+		.TxEmpty(TxEmpty),
+		.TxOut(TxOut)
 	);
 
 	// Wait n clock cycles
@@ -118,12 +123,17 @@ module TXDriver_tb();
 			XMitGo,
 			TxEmpty);
 
+		XMitGo = 0;
+		TxData = 8'hA5;
 		ResetN = 0;
-		TxEmpty = 1;
 
 		WaitCycles(1);
 
 		ResetN = 1;
+		XMitGo = 1;
+
+		WaitCycles(3);
+		XMitGo = 0;
 
 		WaitCycles(CYCLE_COUNT);
 		//  
