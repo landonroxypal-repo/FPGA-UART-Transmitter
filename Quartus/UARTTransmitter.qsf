@@ -479,6 +479,11 @@ set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_RO
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name QIP_FILE ../VerilogModules/RS232UART/synthesis/RS232UART.qip
+set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/ReceiverFSM/ReceiverFSM.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/NByteReceiveShiftReg/NByteReceiveShiftReg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/AsciiDecoder/AsciiDecoder.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/RS232DriverFSM/RS232DriverFSM.sv
 set_global_assignment -name SDC_FILE UARTTransmitter.out.sdc
 set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/TransmitterFSM/TransmitterFSM.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/DriverFSM/DriverFSM.sv
@@ -492,4 +497,5 @@ set_global_assignment -name VERILOG_FILE ../VerilogModules/ROM/ROM.v
 set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/Counter/nBitCounter.sv
 set_global_assignment -name VERILOG_FILE ../VerilogModules/ShiftReg/ShiftReg.v
 set_global_assignment -name SYSTEMVERILOG_FILE ../VerilogModules/Timer/Timer.sv
+set_global_assignment -name VERILOG_FILE ../VerilogModules/RS232UART/synthesis/RS232UART.v -library RS232UART
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

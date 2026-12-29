@@ -5,18 +5,6 @@
  * UART Transmitter
  */ 
 
-typedef enum logic [2:0] 
-{ 
-	TransmitterInit, 
-	Idle,
-	StartBit,
-	TransmitBit,
-	PopQueue,
-	StopBit,
-	StartBuffer,
-	StopBuffer
-} transmitterState;
-
 
 /*
  * The FSM for the UART transmitter.
@@ -53,6 +41,18 @@ module TransmitterFSM #(
 	EnableShiftReg,
 	CurrentState_out,
 	NextState_out);
+
+	typedef enum logic [2:0] 
+	{ 
+		TransmitterInit, 
+		Idle,
+		StartBit,
+		TransmitBit,
+		PopQueue,
+		StopBit,
+		StartBuffer,
+		StopBuffer
+	} transmitterState;
 
 	input Clk, ResetN, TimerPulse, ShiftRegInput, XMitGo;
 	input [2:0] ShiftCount;
@@ -171,6 +171,18 @@ module TransmitterFSM #(
 endmodule
 
 module TransmitterFSM_tb();
+	typedef enum logic [2:0] 
+	{ 
+		TransmitterInit, 
+		Idle,
+		StartBit,
+		TransmitBit,
+		PopQueue,
+		StopBit,
+		StartBuffer,
+		StopBuffer
+	} transmitterState;
+
 	logic Clk, ResetN, TimerEnable, TxOut, IncrementCounter, ResetCounter, LatchShiftReg, EnableShiftReg;
 
 	transmitterState CurrentState, NextState;

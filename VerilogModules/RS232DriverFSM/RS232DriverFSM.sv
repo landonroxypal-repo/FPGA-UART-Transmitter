@@ -5,17 +5,6 @@
  * UART Driver ver 2
  */ 
 
-typedef enum logic [2:0] 
-{ 
-	DriverInit, 
-	LoadData,
-	XMitGoState,
-	Transmit,
-	IncPtr,
-	Wait1s,
-	ResetPtrState
-} driverState;
-
 
 /*
  * A modified FSM for the UART driver when interfacing with an RS232 receiver module.
@@ -48,13 +37,24 @@ module RS232DriverFSM #(
 	CurrentState_out,
 	NextState_out);
 
+	typedef enum logic [2:0] 
+	{ 
+		DriverInit, 
+		LoadData,
+		XMitGoState,
+		Transmit,
+		IncPtr,
+		Wait1s,
+		ResetPtrState
+	} RS232driverState;
+
 	input Clk, ResetN, TxEmpty, TimerPulse;
 	output logic TimerEnable, XMitGo, IncrementPtr, ResetPtr;
 	input [7:0] Ptr;
 
-	driverState CurrentState, NextState;
+	RS232driverState CurrentState, NextState;
 
-	output driverState CurrentState_out, NextState_out;
+	output RS232driverState CurrentState_out, NextState_out;
 
 	assign CurrentState_out = CurrentState;
 	assign NextState_out = NextState;
@@ -144,10 +144,21 @@ module RS232DriverFSM #(
 endmodule
 
 module RS232DriverFSM_tb();
+	typedef enum logic [2:0] 
+	{ 
+		DriverInit, 
+		LoadData,
+		XMitGoState,
+		Transmit,
+		IncPtr,
+		Wait1s,
+		ResetPtrState
+	} RS232driverState;
+
 	logic Clk, ResetN, XMitGo, TimerEnable;
 
 	logic [7:0] Ptr = 8'd0;
-	driverState CurrentState, NextState;
+	RS232driverState CurrentState, NextState;
 
 	logic TxEmpty = 0;
 	logic TimerPulse = 0;

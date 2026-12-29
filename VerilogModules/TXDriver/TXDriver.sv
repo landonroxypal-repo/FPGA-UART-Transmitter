@@ -19,7 +19,7 @@
  `timescale 1 ps / 1 ps
 module TXDriver #(
 	parameter int PHRASE_SIZE = 16,
-	parameter int TIMER_RELOAD_VALUE = 50_000_000
+	parameter int TIMER_RELOAD_VALUE = 50_000_000,
 	parameter int USE_RS232_FSM = 1'b0
 ) (
 	Clk,
@@ -37,7 +37,7 @@ module TXDriver #(
 
 	generate
 		if (USE_RS232_FSM == 1'b1) begin : gen_RS232_FSM
-			RS232DriverFSM FSM (
+			RS232DriverFSM RS232FSM (
 				.Clk(Clk), 
 				.ResetN(ResetN), 
 				.XMitGo(XMitGo),

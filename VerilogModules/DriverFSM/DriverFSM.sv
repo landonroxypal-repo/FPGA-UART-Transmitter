@@ -5,17 +5,6 @@
  * UART Driver
  */ 
 
-typedef enum logic [2:0] 
-{ 
-	DriverInit, 
-	LoadData,
-	XMitGoState,
-	Transmit,
-	IncPtr,
-	Wait1s,
-	ResetPtrState
-} driverState;
-
 
 /*
  * The FSM for the UART driver.
@@ -46,6 +35,17 @@ module DriverFSM #(
 	Ptr,
 	CurrentState_out,
 	NextState_out);
+
+	typedef enum logic [2:0] 
+	{ 
+		DriverInit, 
+		LoadData,
+		XMitGoState,
+		Transmit,
+		IncPtr,
+		Wait1s,
+		ResetPtrState
+	} driverState;
 
 	input Clk, ResetN, TxEmpty, TimerPulse;
 	output logic TimerEnable, XMitGo, IncrementPtr, ResetPtr;
@@ -143,6 +143,17 @@ module DriverFSM #(
 endmodule
 
 module DriverFSM_tb();
+	typedef enum logic [2:0] 
+	{ 
+		DriverInit, 
+		LoadData,
+		XMitGoState,
+		Transmit,
+		IncPtr,
+		Wait1s,
+		ResetPtrState
+	} driverState;
+
 	logic Clk, ResetN, XMitGo, TimerEnable;
 
 	logic [7:0] Ptr = 8'd0;
