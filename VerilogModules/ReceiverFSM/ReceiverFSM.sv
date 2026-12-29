@@ -38,9 +38,9 @@ module ReceiverFSM #(
 
 	input Clk, ResetN, UARTValid;
 	output logic UARTReady, LatchShiftReg;
+	output receiverState CurrentState_out, NextState_out;
 
-	driverState CurrentState, NextState;
-	output driverState CurrentState_out, NextState_out;
+	receiverState CurrentState, NextState;
 
 	assign CurrentState_out = CurrentState;
 	assign NextState_out = NextState;
@@ -75,7 +75,7 @@ module ReceiverFSM #(
 			case(CurrentState)
 			DriverInit: NextState = Poll;
 			Poll: begin
-				if (UARTReady) begin
+				if (UARTValid) begin
 					NextState = PopQueue;
 				end else begin
 					NextState = Poll;
@@ -96,10 +96,10 @@ module ReceiverFSM #(
 	end
 endmodule
 
-module DriverFSM_tb();
+module ReceiverFSM_tb();
 	logic Clk, ResetN, UARTValid;
 	logic UARTReady, LatchShiftReg;
-	driverState CurrentState, NextState;
+	receiverState CurrentState, NextState;
 
     localparam CLK_CYCLE_TIME = 20;
 
@@ -109,7 +109,7 @@ module DriverFSM_tb();
 		#(CLK_CYCLE_TIME / 2) Clk = 1;
 	end
 
-	DriverFSM DUT (
+	ReceiverFSM DUT (
 		Clk, 
 		ResetN,
 		UARTValid,
@@ -150,23 +150,26 @@ module DriverFSM_tb();
 			CurrentState,
 			NextState);
 
+		UARTValid = 1'b0;
+
 		// Set FSM to predictable state.
 		ResetFSM();
 
 		// Let FSM spin until data is available
 		WaitCycles(5);
 
-		UARTReady = 1'b0;
+		UARTValid = 1'b1;
 		WaitCycles(1);
 		
-		UARTReady = 0'b0;
+		UARTValid = 1'b0;
 
 		WaitCycles(4);
 
 		// Lead into reception and reset
-		UARTReady = 1'b0
+		UARTValid = 1'b1;
 
 		WaitCycles(1);
+		UARTValid = 1'b0;
 		// Set FSM to predictable state.
 		ResetFSM();
 
