@@ -10,22 +10,25 @@
   *
   *
   */
-module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
+module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
     input [9:0] SW;
     output [3:1] GPIO;
-    output [6:0] HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
+    output [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
 	input KEY0;
 	input CLOCK_50;
 	
-	output [9:0] LEDR;
-
-    assign LEDR = SW;
+	output [0:0] LEDR;
 
     logic SyncWire, ResetN, Reset;
     logic XMitGo, TxEmpty, TxOut;
     logic [7:0] TxData;
 
+    assign LEDR[0] = Reset;
     assign ResetN = ~Reset;
+
+    logic UARTValid, UARTReady, LatchShiftReg;
+    logic [7:0] RS232Data;
+    logic [47:0] DisplayBus;
 
     ButtonSynchronizer sync (
         .Clk(CLOCK_50), 
@@ -65,20 +68,55 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX6, HEX5, HEX4, HEX3, H
 
     assign GPIO[1] = TxOut;
 
+    ReceiverFSM receiverFSM (
+		.Clk(CLOCK_50), 
+		.ResetN(ResetN),
+		.UARTValid(UARTValid),
+		.UARTReady(UARTReady),
+		.LatchShiftReg(LatchShiftReg)
+	);
+
+    NByteReceiveShiftReg #(.N(6)) displayBuffer (
+        .Clk(CLOCK_50), 
+        .Enable(LatchShiftReg), 
+        .ShiftIn(RS232Data), 
+        .ResetN(ResetN), 
+        .Q(DisplayBus)
+    );
+
     RS232Uart Uart (
-        .clk_clk            (CLOCK_50),
-        .reset_reset_n      (~Reset),
-        .rs232_0_address    (Address),
-        .rs232_0_chipselect (ChipSelect),
-        .rs232_0_byteenable (ByteEnable),
-        .rs232_0_read       (Read),
-        .rs232_0_write      (Write),
-        .rs232_0_writedata  (WriteData),
-        .rs232_0_readdata   (ReadData),
-        .rs232_0_UART_RXD   (RXD),
-        .rs232_0_UART_TXD   (TXD),
-        .rs232_0_irq        (Irq)
+		.clk_clk                 (CLOCK_50),                 //                                clk.clk
+		.reset_reset_n           (ResetN),           //                              reset.reset_n
+		.rs232_0_UART_RXD        (GPIO[3]),        //         rs232_0_external_interface.RXD
+		.rs232_0_from_uart_ready (UARTReady), // rs232_0_avalon_data_receive_source.ready
+		.rs232_0_from_uart_data  (RS232Data),  //                                   .data
+		.rs232_0_from_uart_valid (UARTValid) //                                   .valid
     );
 
     assign GPIO[3] = TxOut;
+
+    AsciiDecoder Decoder0 (
+        .Char(Q[7:0]),
+        .SEG(SEG0),
+    );
+    AsciiDecoder Decoder1 (
+        .Char(Q[15:8]),
+        .SEG(SEG1),
+    );
+    AsciiDecoder Decoder2 (
+        .Char(Q[23:16]),
+        .SEG(SEG2),
+    );
+    AsciiDecoder Decoder3 (
+        .Char(Q[31:24]),
+        .SEG(SEG3),
+    );
+    AsciiDecoder Decoder4 (
+        .Char(Q[39:32]),
+        .SEG(SEG4),
+    );
+    AsciiDecoder Decoder5 (
+        .Char(Q[47:40]),
+        .SEG(SEG5),
+    );
 endmodule

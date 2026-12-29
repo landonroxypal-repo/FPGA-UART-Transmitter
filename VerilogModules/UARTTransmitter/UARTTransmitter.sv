@@ -15,15 +15,14 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
     output [1:1] GPIO;
 	input KEY0;
 	input CLOCK_50;
-	
-	output [9:0] LEDR;
 
-    assign LEDR = SW;
+	output [0:0] LEDR;
 
     logic SyncWire, ResetN, Reset;
     logic XMitGo, TxEmpty, TxOut;
     logic [7:0] TxData;
 
+    assign LEDR[0] = Reset;
     assign ResetN = ~Reset;
 
     ButtonSynchronizer sync (
