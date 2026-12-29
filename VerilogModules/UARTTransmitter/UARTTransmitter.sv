@@ -20,9 +20,11 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
 
     assign LEDR = SW;
 
-    logic SyncWire, ResetN;
+    logic SyncWire, ResetN, Reset;
     logic XMitGo, TxEmpty, TxOut;
     logic [7:0] TxData;
+
+    assign ResetN = ~Reset;
 
     ButtonSynchronizer sync (
         .Clk(CLOCK_50), 
@@ -33,7 +35,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
     KeyFilter filter (
         .Clk(CLOCK_50), 
         .In(SyncWire), 
-        .Out(ResetN)
+        .Out(Reset)
     );
 
     TXDriver #(
@@ -48,7 +50,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
     );
 
     UARTXMIT #(
-        .BAUD_RATE(38_400),
+        .BAUD_RATE(2), //38_400
         .CLOCK_FREQ(50_000_000)
     ) transmitter (
         .Clk(CLOCK_50),

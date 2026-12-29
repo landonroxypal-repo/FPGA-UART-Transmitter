@@ -4,7 +4,9 @@
  * 6/4/2026
  * Moore State Machine design of the Button Synchronizer
  * register continuous input to be one clcok cycle
- * using enumeration.
+ * using enumeration. 
+ *
+ * NOTE: Inverts button logic to active high!
  */ 
 
 typedef enum logic [1:0] {A, B, C} stateType;
