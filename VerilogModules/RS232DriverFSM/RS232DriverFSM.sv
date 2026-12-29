@@ -19,6 +19,7 @@ typedef enum logic [2:0]
 
 /*
  * A modified FSM for the UART driver when interfacing with an RS232 receiver module.
+ * Identical to the original version in interface, but contains different sequential logic.
  *
  * Clk is the system clock
  * ResetN is the active-low reset, forces the FSM back to DriverInit
@@ -142,7 +143,7 @@ module RS232DriverFSM #(
 	end
 endmodule
 
-module DriverFSM_tb();
+module RS232DriverFSM_tb();
 	logic Clk, ResetN, XMitGo, TimerEnable;
 
 	logic [7:0] Ptr = 8'd0;
