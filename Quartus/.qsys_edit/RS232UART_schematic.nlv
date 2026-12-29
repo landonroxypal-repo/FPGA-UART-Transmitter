@@ -1,11 +1,14 @@
 # # File gsaved with Nlview version 6.3.8  2013-12-19 bk=1.2992 VDI=34 GEI=35
 # 
-preplace inst unsaved.rs232_0 -pg 1 -lvl 1 -y 30
-preplace inst unsaved -pg 1 -lvl 1 -y 40 -regy -20
-preplace netloc EXPORT<net_container>unsaved</net_container>(SLAVE)unsaved.clk,(SLAVE)rs232_0.clk) 1 0 1 NJ
-preplace netloc EXPORT<net_container>unsaved</net_container>(SLAVE)unsaved.interrupt,(SLAVE)rs232_0.interrupt) 1 0 1 NJ
-preplace netloc EXPORT<net_container>unsaved</net_container>(SLAVE)unsaved.reset,(SLAVE)rs232_0.reset) 1 0 1 NJ
-preplace netloc EXPORT<net_container>unsaved</net_container>(SLAVE)unsaved.external_interface,(SLAVE)rs232_0.external_interface) 1 0 1 NJ
-preplace netloc EXPORT<net_container>unsaved</net_container>(SLAVE)rs232_0.avalon_rs232_slave,(SLAVE)unsaved.avalon_rs232_slave) 1 0 1 NJ
-levelinfo -pg 1 0 120 320
-levelinfo -hier unsaved 130 160 310
+preplace inst RS232UART.rs232_0 -pg 1 -lvl 2 -y 70
+preplace inst RS232UART -pg 1 -lvl 1 -y 40 -regy -20
+preplace inst RS232UART.clk_0 -pg 1 -lvl 1 -y 50
+preplace netloc EXPORT<net_container>RS232UART</net_container>(SLAVE)clk_0.clk_in,(SLAVE)RS232UART.clk) 1 0 1 NJ
+preplace netloc EXPORT<net_container>RS232UART</net_container>(SLAVE)RS232UART.rs232_0_avalon_rs232_slave,(SLAVE)rs232_0.avalon_rs232_slave) 1 0 2 NJ 40 NJ
+preplace netloc EXPORT<net_container>RS232UART</net_container>(SLAVE)RS232UART.reset,(SLAVE)clk_0.clk_in_reset) 1 0 1 NJ
+preplace netloc POINT_TO_POINT<net_container>RS232UART</net_container>(SLAVE)rs232_0.reset,(MASTER)clk_0.clk_reset) 1 1 1 380
+preplace netloc EXPORT<net_container>RS232UART</net_container>(SLAVE)rs232_0.interrupt,(SLAVE)RS232UART.rs232_0_interrupt) 1 0 2 NJ 140 NJ
+preplace netloc EXPORT<net_container>RS232UART</net_container>(SLAVE)RS232UART.rs232_0_external_interface,(SLAVE)rs232_0.external_interface) 1 0 2 NJ 120 NJ
+preplace netloc POINT_TO_POINT<net_container>RS232UART</net_container>(MASTER)clk_0.clk,(SLAVE)rs232_0.clk) 1 1 1 400
+levelinfo -pg 1 0 170 610
+levelinfo -hier RS232UART 180 210 450 600

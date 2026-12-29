@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.12.28.22:30:21"
+ date="2026.12.29.11:54:43"
  outputDirectory="C:/Users/lando/OneDrive/Documents/GitHub/FPGA-UART-Transmitter/VerilogModules/RS232UART/">
  <perimeter>
   <parameter
@@ -62,63 +62,67 @@
    <property name="synchronousEdges" value="NONE" />
    <port name="reset_reset_n" direction="input" role="reset_n" width="1" />
   </interface>
-  <interface name="rs232_0_avalon_rs232_slave" kind="avalon" start="0">
-   <property name="addressAlignment" value="DYNAMIC" />
-   <property name="addressGroup" value="0" />
-   <property name="addressSpan" value="8" />
-   <property name="addressUnits" value="WORDS" />
-   <property name="alwaysBurstMaxBurst" value="false" />
+  <interface
+     name="rs232_0_avalon_data_receive_source"
+     kind="avalon_streaming"
+     start="1">
    <property name="associatedClock" value="clk" />
    <property name="associatedReset" value="reset" />
-   <property name="bitsPerSymbol" value="8" />
-   <property name="bridgedAddressOffset" value="0" />
-   <property name="bridgesToMaster" value="" />
-   <property name="burstOnBurstBoundariesOnly" value="false" />
-   <property name="burstcountUnits" value="WORDS" />
-   <property name="constantBurstBehavior" value="false" />
-   <property name="explicitAddressSpan" value="0" />
-   <property name="holdTime" value="0" />
-   <property name="interleaveBursts" value="false" />
-   <property name="isBigEndian" value="false" />
-   <property name="isFlash" value="false" />
-   <property name="isMemoryDevice" value="false" />
-   <property name="isNonVolatileStorage" value="false" />
-   <property name="linewrapBursts" value="false" />
-   <property name="maximumPendingReadTransactions" value="0" />
-   <property name="maximumPendingWriteTransactions" value="0" />
-   <property name="minimumUninterruptedRunLength" value="1" />
-   <property name="printableDevice" value="false" />
-   <property name="readLatency" value="1" />
-   <property name="readWaitStates" value="0" />
-   <property name="readWaitTime" value="0" />
-   <property name="registerIncomingSignals" value="false" />
-   <property name="registerOutgoingSignals" value="false" />
-   <property name="setupTime" value="0" />
-   <property name="timingUnits" value="Cycles" />
-   <property name="transparentBridge" value="false" />
-   <property name="wellBehavedWaitrequest" value="false" />
-   <property name="writeLatency" value="0" />
-   <property name="writeWaitStates" value="0" />
-   <property name="writeWaitTime" value="0" />
-   <port name="rs232_0_address" direction="input" role="address" width="1" />
+   <property name="beatsPerCycle" value="1" />
+   <property name="dataBitsPerSymbol" value="8" />
+   <property name="emptyWithinPacket" value="false" />
+   <property name="errorDescriptor" value="" />
+   <property name="firstSymbolInHighOrderBits" value="true" />
+   <property name="highOrderSymbolAtMSB" value="false" />
+   <property name="maxChannel" value="0" />
+   <property name="packetDescription" value="" />
+   <property name="readyLatency" value="0" />
+   <property name="symbolsPerBeat" value="1" />
    <port
-       name="rs232_0_chipselect"
+       name="rs232_0_from_uart_ready"
        direction="input"
-       role="chipselect"
+       role="ready"
        width="1" />
    <port
-       name="rs232_0_byteenable"
-       direction="input"
-       role="byteenable"
-       width="4" />
-   <port name="rs232_0_read" direction="input" role="read" width="1" />
-   <port name="rs232_0_write" direction="input" role="write" width="1" />
+       name="rs232_0_from_uart_data"
+       direction="output"
+       role="data"
+       width="8" />
    <port
-       name="rs232_0_writedata"
-       direction="input"
-       role="writedata"
-       width="32" />
-   <port name="rs232_0_readdata" direction="output" role="readdata" width="32" />
+       name="rs232_0_from_uart_error"
+       direction="output"
+       role="error"
+       width="1" />
+   <port
+       name="rs232_0_from_uart_valid"
+       direction="output"
+       role="valid"
+       width="1" />
+  </interface>
+  <interface
+     name="rs232_0_avalon_data_transmit_sink"
+     kind="avalon_streaming"
+     start="0">
+   <property name="associatedClock" value="clk" />
+   <property name="associatedReset" value="reset" />
+   <property name="beatsPerCycle" value="1" />
+   <property name="dataBitsPerSymbol" value="8" />
+   <property name="emptyWithinPacket" value="false" />
+   <property name="errorDescriptor" value="" />
+   <property name="firstSymbolInHighOrderBits" value="true" />
+   <property name="highOrderSymbolAtMSB" value="false" />
+   <property name="maxChannel" value="0" />
+   <property name="packetDescription" value="" />
+   <property name="readyLatency" value="0" />
+   <property name="symbolsPerBeat" value="1" />
+   <port name="rs232_0_to_uart_data" direction="input" role="data" width="8" />
+   <port name="rs232_0_to_uart_error" direction="input" role="error" width="1" />
+   <port name="rs232_0_to_uart_valid" direction="input" role="valid" width="1" />
+   <port
+       name="rs232_0_to_uart_ready"
+       direction="output"
+       role="ready"
+       width="1" />
   </interface>
   <interface name="rs232_0_external_interface" kind="conduit" start="0">
    <property name="associatedClock" value="" />
@@ -126,27 +130,16 @@
    <port name="rs232_0_UART_RXD" direction="input" role="RXD" width="1" />
    <port name="rs232_0_UART_TXD" direction="output" role="TXD" width="1" />
   </interface>
-  <interface name="rs232_0_interrupt" kind="interrupt" start="0">
-   <property
-       name="associatedAddressablePoint"
-       value="RS232UART.rs232_0_avalon_rs232_slave" />
-   <property name="associatedClock" value="clk" />
-   <property name="associatedReset" value="reset" />
-   <property name="bridgedReceiverOffset" value="0" />
-   <property name="bridgesToReceiver" value="" />
-   <property name="irqScheme" value="NONE" />
-   <port name="rs232_0_irq" direction="output" role="irq" width="1" />
-  </interface>
  </perimeter>
  <entity
    path=""
-   parameterizationKey="RS232UART:1.0:AUTO_CLK_CLOCK_DOMAIN=-1,AUTO_CLK_CLOCK_RATE=-1,AUTO_CLK_RESET_DOMAIN=-1,AUTO_DEVICE=5CSXFC6D6F31C7,AUTO_DEVICE_FAMILY=Cyclone V,AUTO_DEVICE_SPEEDGRADE=7_H6,AUTO_GENERATION_ID=1798525821,AUTO_UNIQUE_ID=(clock_source:25.1:clockFrequency=50000000,clockFrequencyKnown=true,inputClockFrequency=0,resetSynchronousEdges=NONE)(altera_up_avalon_rs232:17.1:AUTO_CLK_CLOCK_RATE=50000000,AUTO_DEVICE_FAMILY=Cyclone V,avalon_bus_type=Memory Mapped,baud=38400,data_bits=8,parity=None,ref_clk_freq=5.0E7,stop_bits=1)(clock:25.1:)(reset:25.1:)"
+   parameterizationKey="RS232UART:1.0:AUTO_CLK_CLOCK_DOMAIN=-1,AUTO_CLK_CLOCK_RATE=-1,AUTO_CLK_RESET_DOMAIN=-1,AUTO_DEVICE=5CSXFC6D6F31C7,AUTO_DEVICE_FAMILY=Cyclone V,AUTO_DEVICE_SPEEDGRADE=7_H6,AUTO_GENERATION_ID=1798574082,AUTO_UNIQUE_ID=(clock_source:25.1:clockFrequency=50000000,clockFrequencyKnown=true,inputClockFrequency=0,resetSynchronousEdges=NONE)(altera_up_avalon_rs232:17.1:AUTO_CLK_CLOCK_RATE=50000000,AUTO_DEVICE_FAMILY=Cyclone V,avalon_bus_type=Streaming,baud=38400,data_bits=8,parity=None,ref_clk_freq=5.0E7,stop_bits=1)(clock:25.1:)(reset:25.1:)"
    instancePathKey="RS232UART"
    kind="RS232UART"
    version="1.0"
    name="RS232UART">
   <parameter name="AUTO_CLK_CLOCK_RATE" value="-1" />
-  <parameter name="AUTO_GENERATION_ID" value="1798525821" />
+  <parameter name="AUTO_GENERATION_ID" value="1798574082" />
   <parameter name="AUTO_DEVICE" value="5CSXFC6D6F31C7" />
   <parameter name="AUTO_DEVICE_FAMILY" value="Cyclone V" />
   <parameter name="AUTO_CLK_RESET_DOMAIN" value="-1" />
@@ -234,7 +227,7 @@
  </entity>
  <entity
    path="submodules/"
-   parameterizationKey="altera_up_avalon_rs232:17.1:AUTO_CLK_CLOCK_RATE=50000000,AUTO_DEVICE_FAMILY=Cyclone V,avalon_bus_type=Memory Mapped,baud=38400,data_bits=8,parity=None,ref_clk_freq=5.0E7,stop_bits=1"
+   parameterizationKey="altera_up_avalon_rs232:17.1:AUTO_CLK_CLOCK_RATE=50000000,AUTO_DEVICE_FAMILY=Cyclone V,avalon_bus_type=Streaming,baud=38400,data_bits=8,parity=None,ref_clk_freq=5.0E7,stop_bits=1"
    instancePathKey="RS232UART:.:rs232_0"
    kind="altera_up_avalon_rs232"
    version="17.1"
@@ -243,7 +236,7 @@
   <parameter name="AUTO_CLK_CLOCK_RATE" value="50000000" />
   <parameter name="stop_bits" value="1" />
   <parameter name="ref_clk_freq" value="5.0E7" />
-  <parameter name="avalon_bus_type" value="Memory Mapped" />
+  <parameter name="avalon_bus_type" value="Streaming" />
   <parameter name="data_bits" value="8" />
   <parameter name="parity" value="None" />
   <parameter name="AUTO_DEVICE_FAMILY" value="Cyclone V" />

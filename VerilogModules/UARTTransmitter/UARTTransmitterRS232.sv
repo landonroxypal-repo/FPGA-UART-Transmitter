@@ -41,7 +41,8 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX6, HEX5, HEX4, HEX3, H
 
     TXDriver #(
 	    .PHRASE_SIZE(16),
-	    .TIMER_RELOAD_VALUE(50_000_000)
+	    .TIMER_RELOAD_VALUE(50_000_000),
+        .USE_RS232_FSM(1'b1)
     ) driver (
         .Clk(CLOCK_50),
         .ResetN(ResetN),
@@ -63,4 +64,21 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX6, HEX5, HEX4, HEX3, H
     );
 
     assign GPIO[1] = TxOut;
+
+    RS232Uart Uart (
+        .clk_clk            (CLOCK_50),
+        .reset_reset_n      (~Reset),
+        .rs232_0_address    (Address),
+        .rs232_0_chipselect (ChipSelect),
+        .rs232_0_byteenable (ByteEnable),
+        .rs232_0_read       (Read),
+        .rs232_0_write      (Write),
+        .rs232_0_writedata  (WriteData),
+        .rs232_0_readdata   (ReadData),
+        .rs232_0_UART_RXD   (RXD),
+        .rs232_0_UART_TXD   (TXD),
+        .rs232_0_irq        (Irq)
+    );
+
+    assign GPIO[3] = TxOut;
 endmodule

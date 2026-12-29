@@ -4,35 +4,35 @@
 
 `timescale 1 ps / 1 ps
 module RS232UART (
-		input  wire        clk_clk,            //                        clk.clk
-		input  wire        reset_reset_n,      //                      reset.reset_n
-		input  wire        rs232_0_address,    // rs232_0_avalon_rs232_slave.address
-		input  wire        rs232_0_chipselect, //                           .chipselect
-		input  wire [3:0]  rs232_0_byteenable, //                           .byteenable
-		input  wire        rs232_0_read,       //                           .read
-		input  wire        rs232_0_write,      //                           .write
-		input  wire [31:0] rs232_0_writedata,  //                           .writedata
-		output wire [31:0] rs232_0_readdata,   //                           .readdata
-		input  wire        rs232_0_UART_RXD,   // rs232_0_external_interface.RXD
-		output wire        rs232_0_UART_TXD,   //                           .TXD
-		output wire        rs232_0_irq         //          rs232_0_interrupt.irq
+		input  wire       clk_clk,                 //                                clk.clk
+		input  wire       reset_reset_n,           //                              reset.reset_n
+		input  wire       rs232_0_from_uart_ready, // rs232_0_avalon_data_receive_source.ready
+		output wire [7:0] rs232_0_from_uart_data,  //                                   .data
+		output wire       rs232_0_from_uart_error, //                                   .error
+		output wire       rs232_0_from_uart_valid, //                                   .valid
+		input  wire [7:0] rs232_0_to_uart_data,    //  rs232_0_avalon_data_transmit_sink.data
+		input  wire       rs232_0_to_uart_error,   //                                   .error
+		input  wire       rs232_0_to_uart_valid,   //                                   .valid
+		output wire       rs232_0_to_uart_ready,   //                                   .ready
+		input  wire       rs232_0_UART_RXD,        //         rs232_0_external_interface.RXD
+		output wire       rs232_0_UART_TXD         //                                   .TXD
 	);
 
 	wire    rst_controller_reset_out_reset; // rst_controller:reset_out -> rs232_0:reset
 
 	RS232UART_rs232_0 rs232_0 (
-		.clk        (clk_clk),                        //                clk.clk
-		.reset      (rst_controller_reset_out_reset), //              reset.reset
-		.address    (rs232_0_address),                // avalon_rs232_slave.address
-		.chipselect (rs232_0_chipselect),             //                   .chipselect
-		.byteenable (rs232_0_byteenable),             //                   .byteenable
-		.read       (rs232_0_read),                   //                   .read
-		.write      (rs232_0_write),                  //                   .write
-		.writedata  (rs232_0_writedata),              //                   .writedata
-		.readdata   (rs232_0_readdata),               //                   .readdata
-		.irq        (rs232_0_irq),                    //          interrupt.irq
-		.UART_RXD   (rs232_0_UART_RXD),               // external_interface.export
-		.UART_TXD   (rs232_0_UART_TXD)                //                   .export
+		.clk             (clk_clk),                        //                        clk.clk
+		.reset           (rst_controller_reset_out_reset), //                      reset.reset
+		.from_uart_ready (rs232_0_from_uart_ready),        // avalon_data_receive_source.ready
+		.from_uart_data  (rs232_0_from_uart_data),         //                           .data
+		.from_uart_error (rs232_0_from_uart_error),        //                           .error
+		.from_uart_valid (rs232_0_from_uart_valid),        //                           .valid
+		.to_uart_data    (rs232_0_to_uart_data),           //  avalon_data_transmit_sink.data
+		.to_uart_error   (rs232_0_to_uart_error),          //                           .error
+		.to_uart_valid   (rs232_0_to_uart_valid),          //                           .valid
+		.to_uart_ready   (rs232_0_to_uart_ready),          //                           .ready
+		.UART_RXD        (rs232_0_UART_RXD),               //         external_interface.export
+		.UART_TXD        (rs232_0_UART_TXD)                //                           .export
 	);
 
 	altera_reset_controller #(

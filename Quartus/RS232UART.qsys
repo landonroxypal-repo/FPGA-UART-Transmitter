@@ -6,7 +6,7 @@
    version="1.0"
    description=""
    tags="INTERNAL_COMPONENT=true"
-   categories="" />
+   categories="System" />
  <parameter name="bonusData"><![CDATA[bonusData 
 {
    element clk_0
@@ -39,7 +39,7 @@
  <parameter name="hideFromIPCatalog" value="true" />
  <parameter name="lockedInterfaceDefinition" value="" />
  <parameter name="maxAdditionalLatency" value="1" />
- <parameter name="projectName" value="" />
+ <parameter name="projectName" value="UARTTransmitter.qpf" />
  <parameter name="sopcBorderPoints" value="false" />
  <parameter name="systemHash" value="0" />
  <parameter name="testBenchDutName" value="" />
@@ -49,18 +49,28 @@
  <interface name="clk" internal="clk_0.clk_in" type="clock" dir="end" />
  <interface name="reset" internal="clk_0.clk_in_reset" type="reset" dir="end" />
  <interface
-   name="rs232_0_avalon_rs232_slave"
-   internal="rs232_0.avalon_rs232_slave"
-   type="avalon"
-   dir="end">
-  <port name="rs232_0_address" internal="address" />
-  <port name="rs232_0_chipselect" internal="chipselect" />
-  <port name="rs232_0_byteenable" internal="byteenable" />
-  <port name="rs232_0_read" internal="read" />
-  <port name="rs232_0_write" internal="write" />
-  <port name="rs232_0_writedata" internal="writedata" />
-  <port name="rs232_0_readdata" internal="readdata" />
+   name="rs232_0_avalon_data_receive_source"
+   internal="rs232_0.avalon_data_receive_source"
+   type="avalon_streaming"
+   dir="start">
+  <port name="rs232_0_from_uart_ready" internal="from_uart_ready" />
+  <port name="rs232_0_from_uart_data" internal="from_uart_data" />
+  <port name="rs232_0_from_uart_error" internal="from_uart_error" />
+  <port name="rs232_0_from_uart_valid" internal="from_uart_valid" />
  </interface>
+ <interface
+   name="rs232_0_avalon_data_transmit_sink"
+   internal="rs232_0.avalon_data_transmit_sink"
+   type="avalon_streaming"
+   dir="end">
+  <port name="rs232_0_to_uart_data" internal="to_uart_data" />
+  <port name="rs232_0_to_uart_error" internal="to_uart_error" />
+  <port name="rs232_0_to_uart_valid" internal="to_uart_valid" />
+  <port name="rs232_0_to_uart_ready" internal="to_uart_ready" />
+ </interface>
+ <interface
+   name="rs232_0_avalon_rs232_slave"
+   internal="rs232_0.avalon_rs232_slave" />
  <interface
    name="rs232_0_external_interface"
    internal="rs232_0.external_interface"
@@ -69,13 +79,7 @@
   <port name="rs232_0_UART_RXD" internal="UART_RXD" />
   <port name="rs232_0_UART_TXD" internal="UART_TXD" />
  </interface>
- <interface
-   name="rs232_0_interrupt"
-   internal="rs232_0.interrupt"
-   type="interrupt"
-   dir="end">
-  <port name="rs232_0_irq" internal="irq" />
- </interface>
+ <interface name="rs232_0_interrupt" internal="rs232_0.interrupt" />
  <module name="clk_0" kind="clock_source" version="25.1" enabled="1">
   <parameter name="clockFrequency" value="50000000" />
   <parameter name="clockFrequencyKnown" value="true" />
@@ -90,7 +94,7 @@
    autoexport="1">
   <parameter name="AUTO_CLK_CLOCK_RATE" value="50000000" />
   <parameter name="AUTO_DEVICE_FAMILY" value="Cyclone V" />
-  <parameter name="avalon_bus_type" value="Memory Mapped" />
+  <parameter name="avalon_bus_type" value="Streaming" />
   <parameter name="baud" value="38400" />
   <parameter name="data_bits" value="8" />
   <parameter name="parity" value="None" />

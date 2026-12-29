@@ -1,33 +1,33 @@
 	component RS232UART is
 		port (
-			rs232_0_address    : in  std_logic                     := 'X';             -- address
-			rs232_0_chipselect : in  std_logic                     := 'X';             -- chipselect
-			rs232_0_byteenable : in  std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
-			rs232_0_read       : in  std_logic                     := 'X';             -- read
-			rs232_0_write      : in  std_logic                     := 'X';             -- write
-			rs232_0_writedata  : in  std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
-			rs232_0_readdata   : out std_logic_vector(31 downto 0);                    -- readdata
-			rs232_0_irq        : out std_logic;                                        -- irq
-			rs232_0_UART_RXD   : in  std_logic                     := 'X';             -- RXD
-			rs232_0_UART_TXD   : out std_logic;                                        -- TXD
-			clk_clk            : in  std_logic                     := 'X';             -- clk
-			reset_reset_n      : in  std_logic                     := 'X'              -- reset_n
+			clk_clk                 : in  std_logic                    := 'X';             -- clk
+			reset_reset_n           : in  std_logic                    := 'X';             -- reset_n
+			rs232_0_UART_RXD        : in  std_logic                    := 'X';             -- RXD
+			rs232_0_UART_TXD        : out std_logic;                                       -- TXD
+			rs232_0_from_uart_ready : in  std_logic                    := 'X';             -- ready
+			rs232_0_from_uart_data  : out std_logic_vector(7 downto 0);                    -- data
+			rs232_0_from_uart_error : out std_logic;                                       -- error
+			rs232_0_from_uart_valid : out std_logic;                                       -- valid
+			rs232_0_to_uart_data    : in  std_logic_vector(7 downto 0) := (others => 'X'); -- data
+			rs232_0_to_uart_error   : in  std_logic                    := 'X';             -- error
+			rs232_0_to_uart_valid   : in  std_logic                    := 'X';             -- valid
+			rs232_0_to_uart_ready   : out std_logic                                        -- ready
 		);
 	end component RS232UART;
 
 	u0 : component RS232UART
 		port map (
-			rs232_0_address    => CONNECTED_TO_rs232_0_address,    -- rs232_0_avalon_rs232_slave.address
-			rs232_0_chipselect => CONNECTED_TO_rs232_0_chipselect, --                           .chipselect
-			rs232_0_byteenable => CONNECTED_TO_rs232_0_byteenable, --                           .byteenable
-			rs232_0_read       => CONNECTED_TO_rs232_0_read,       --                           .read
-			rs232_0_write      => CONNECTED_TO_rs232_0_write,      --                           .write
-			rs232_0_writedata  => CONNECTED_TO_rs232_0_writedata,  --                           .writedata
-			rs232_0_readdata   => CONNECTED_TO_rs232_0_readdata,   --                           .readdata
-			rs232_0_irq        => CONNECTED_TO_rs232_0_irq,        --          rs232_0_interrupt.irq
-			rs232_0_UART_RXD   => CONNECTED_TO_rs232_0_UART_RXD,   -- rs232_0_external_interface.RXD
-			rs232_0_UART_TXD   => CONNECTED_TO_rs232_0_UART_TXD,   --                           .TXD
-			clk_clk            => CONNECTED_TO_clk_clk,            --                        clk.clk
-			reset_reset_n      => CONNECTED_TO_reset_reset_n       --                      reset.reset_n
+			clk_clk                 => CONNECTED_TO_clk_clk,                 --                                clk.clk
+			reset_reset_n           => CONNECTED_TO_reset_reset_n,           --                              reset.reset_n
+			rs232_0_UART_RXD        => CONNECTED_TO_rs232_0_UART_RXD,        --         rs232_0_external_interface.RXD
+			rs232_0_UART_TXD        => CONNECTED_TO_rs232_0_UART_TXD,        --                                   .TXD
+			rs232_0_from_uart_ready => CONNECTED_TO_rs232_0_from_uart_ready, -- rs232_0_avalon_data_receive_source.ready
+			rs232_0_from_uart_data  => CONNECTED_TO_rs232_0_from_uart_data,  --                                   .data
+			rs232_0_from_uart_error => CONNECTED_TO_rs232_0_from_uart_error, --                                   .error
+			rs232_0_from_uart_valid => CONNECTED_TO_rs232_0_from_uart_valid, --                                   .valid
+			rs232_0_to_uart_data    => CONNECTED_TO_rs232_0_to_uart_data,    --  rs232_0_avalon_data_transmit_sink.data
+			rs232_0_to_uart_error   => CONNECTED_TO_rs232_0_to_uart_error,   --                                   .error
+			rs232_0_to_uart_valid   => CONNECTED_TO_rs232_0_to_uart_valid,   --                                   .valid
+			rs232_0_to_uart_ready   => CONNECTED_TO_rs232_0_to_uart_ready    --                                   .ready
 		);
 
