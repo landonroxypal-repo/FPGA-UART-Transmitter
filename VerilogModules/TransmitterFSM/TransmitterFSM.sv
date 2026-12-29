@@ -12,7 +12,9 @@ typedef enum logic [2:0]
 	StartBit,
 	TransmitBit,
 	PopQueue,
-	StopBit
+	StopBit,
+	StartBuffer,
+	StopBuffer
 } state;
 
 
@@ -112,6 +114,8 @@ module TransmitterFSM #(
 		if (ResetN) begin
 			case(CurrentState)
 				Init: NextState = Idle;
+				StartBuffer: NextState = TransmitBit;
+				StopBuffer: NextState = Idle;
 				Idle: begin
 					if (XMitGo) begin
 						NextState = StartBit;
@@ -121,7 +125,7 @@ module TransmitterFSM #(
 				end
 				StartBit: begin
 					if (TimerPulse) begin
-						NextState = TransmitBit;
+						NextState = StartBuffer;
 					end else begin
 						NextState = StartBit;
 					end
@@ -142,7 +146,7 @@ module TransmitterFSM #(
 				end
 				StopBit: begin
 					if (TimerPulse) begin
-						NextState = Idle;
+						NextState = StopBuffer;
 					end else begin
 						NextState = StopBit;
 					end
