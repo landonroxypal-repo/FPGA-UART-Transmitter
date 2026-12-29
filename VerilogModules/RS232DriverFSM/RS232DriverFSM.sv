@@ -108,21 +108,21 @@ module RS232DriverFSM #(
 				XMitGoState: NextState = Transmit;
 				Transmit: begin
 					if (TxEmpty) begin
-						NextState = IncPtr;
+						NextState = Wait1s;
 					end else begin
 						NextState = Transmit;
 					end
 				end
 				IncPtr: begin
-					if (Ptr < PHRASE_SIZE - 1) begin
-						NextState = LoadData;
-					end else begin
-						NextState = Wait1s;
-					end
+					NextState = LoadData;
 				end
 				Wait1s: begin
 					if (TimerPulse) begin
-						NextState = ResetPtrState;
+						if (Ptr < PHRASE_SIZE - 1) begin
+							NextState = IncPtr;
+						end else begin
+							NextState = ResetPtrState;
+						end
 					end else begin
 						NextState = Wait1s;
 					end
@@ -162,7 +162,7 @@ module RS232DriverFSM_tb();
 		#(CLK_CYCLE_TIME / 2) Clk = 1;
 	end
 
-	DriverFSM DUT (
+	RS232DriverFSM DUT (
 		Clk, 
 		ResetN, 
 		XMitGo,
@@ -237,6 +237,10 @@ module RS232DriverFSM_tb();
 
 			WaitCycles(1);
 
+			TimerPulse = 1;
+
+			WaitCycles(1);
+
 			TxEmpty = 0;
 		end
 
@@ -244,7 +248,12 @@ module RS232DriverFSM_tb();
 
 		WaitCycles(10);
 
+		TxEmpty = 1;
+
+		WaitCycles(1);
+
 		TimerPulse = 1;
+		TxEmpty = 0;
 
 		WaitCycles(1);
 
