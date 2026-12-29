@@ -1,10 +1,10 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
-add wave -noupdate /ReceiveShiftReg_tb/Clk
-add wave -noupdate /ReceiveShiftReg_tb/Enable
-add wave -noupdate /ReceiveShiftReg_tb/ClrN
-add wave -noupdate /ReceiveShiftReg_tb/Pulse
-add wave -noupdate -hex /ReceiveShiftReg_tb/DUT/Q
+add wave -noupdate /NByteReceiveShiftReg_tb/Clk
+add wave -noupdate /NByteReceiveShiftReg_tb/Enable
+add wave -noupdate /NByteReceiveShiftReg_tb/ShiftIn
+add wave -noupdate /NByteReceiveShiftReg_tb/ResetN
+add wave -noupdate -hex /NByteReceiveShiftReg_tb/Q
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0
