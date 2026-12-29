@@ -20,6 +20,7 @@
 module TXDriver #(
 	parameter int PHRASE_SIZE = 16,
 	parameter int TIMER_RELOAD_VALUE = 50_000_000
+	parameter int USE_RS232_FSM = 1'b0
 ) (
 	Clk,
 	ResetN,
@@ -34,19 +35,37 @@ module TXDriver #(
 	logic [7:0] Address;
 	logic TimerEnable, IncrementPtr, ResetPtr, TimerPulse;
 
-	DriverFSM FSM (
-		.Clk(Clk), 
-		.ResetN(ResetN), 
-		.XMitGo(XMitGo),
-		.TxEmpty(TxEmpty),
-		.TimerEnable(TimerEnable),
-		.TimerPulse(TimerPulse),
-		.IncrementPtr(IncrementPtr),
-		.ResetPtr(ResetPtr),
-		.Ptr(Address)//,
-		// .CurrentState(),
-		// .NextState()
-	);
+	generate
+		if (USE_RS232_FSM == 1'b1) begin : gen_RS232_FSM
+			RS232DriverFSM FSM (
+				.Clk(Clk), 
+				.ResetN(ResetN), 
+				.XMitGo(XMitGo),
+				.TxEmpty(TxEmpty),
+				.TimerEnable(TimerEnable),
+				.TimerPulse(TimerPulse),
+				.IncrementPtr(IncrementPtr),
+				.ResetPtr(ResetPtr),
+				.Ptr(Address)//,
+				// .CurrentState(),
+				// .NextState()
+			);
+		end else begin : gen_normal_FSM
+			DriverFSM FSM (
+				.Clk(Clk), 
+				.ResetN(ResetN), 
+				.XMitGo(XMitGo),
+				.TxEmpty(TxEmpty),
+				.TimerEnable(TimerEnable),
+				.TimerPulse(TimerPulse),
+				.IncrementPtr(IncrementPtr),
+				.ResetPtr(ResetPtr),
+				.Ptr(Address)//,
+				// .CurrentState(),
+				// .NextState()
+			);
+		end
+	endgenerate
 
 	nBitCounter #(.n(8)) addressCounter (
 		.Up(IncrementPtr), 
