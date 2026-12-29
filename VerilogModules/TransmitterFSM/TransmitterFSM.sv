@@ -94,7 +94,6 @@ module TransmitterFSM #(
 			end
 			PopQueue: begin
 				TxOut = ShiftRegInput;
-				TimerEnable = 1;
 				IncrementCounter = 1;
 				EnableShiftReg = 1;
 			end

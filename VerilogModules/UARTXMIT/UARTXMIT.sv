@@ -39,7 +39,7 @@ module UARTXMIT #(
 
 	logic [2:0] ShiftCount; 
 
-	localparam baudTimerReloadValue = int'($floor(CLOCK_FREQ/BAUD_RATE));
+	localparam baudTimerReloadValue = int'($floor(CLOCK_FREQ/BAUD_RATE)) - 1'b1;
 
 	TransmitterFSM FSM (
 		.Clk(Clk), 
@@ -70,7 +70,7 @@ module UARTXMIT #(
 	Timer #(.N(baudTimerReloadValue)) baudTimer (
 		.Clk(Clk), 
 		.Enable(TimerEnable), 
-		.ClrN(ResetN), 
+		.ClrN(ResetN && TimerEnable), 
 		.Pulse(TimerPulse)
 	);
 
