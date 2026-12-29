@@ -10,14 +10,13 @@
   *
   *
   */
-module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, KEY0, GPIO);
+module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
     input [9:0] SW;
-    output [35:0] GPIO;
+    output [0:0] GPIO;
 	input KEY0;
 	input CLOCK_50;
 	
 	output [9:0] LEDR;
-	output [0:6] HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
 
     assign LEDR = SW;
 
