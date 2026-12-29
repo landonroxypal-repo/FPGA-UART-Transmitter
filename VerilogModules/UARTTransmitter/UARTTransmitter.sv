@@ -10,8 +10,9 @@
   *
   *
   */
-module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, KEY0);
+module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, KEY0, GPIO);
     input [9:0] SW;
+    output [35:0] GPIO;
 	input KEY0;
 	input CLOCK_50;
 	
@@ -39,7 +40,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, H
     TXDriver #(
 	    .PHRASE_SIZE(16),
 	    .TIMER_RELOAD_VALUE(50_000_000)
-    ) (
+    ) driver (
         .Clk(CLOCK_50),
         .ResetN(ResetN),
         .TxData(TxData),
@@ -50,7 +51,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, H
     UARTXMIT #(
         .BAUD_RATE(38_400),
         .CLOCK_FREQ(50_000_000)
-    ) (
+    ) transmitter (
         .Clk(CLOCK_50),
         .ResetN(ResetN),
         .TxData(TxData),
@@ -58,4 +59,6 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, H
         .TxEmpty(TxEmpty),
         .TxOut(TxOut)
     );
+
+    assign GPIO[0] = TxOut;
 endmodule

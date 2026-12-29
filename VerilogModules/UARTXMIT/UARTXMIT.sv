@@ -35,7 +35,7 @@ module UARTXMIT #(
 
 	output logic TxEmpty, TxOut;
 
-	logic TimerEnable, TimerPulse, ShiftRegInput, LatchShiftReg;
+	logic TimerEnable, TimerPulse, ShiftRegInput, LatchShiftReg, IncrementCounter, ResetCounter, EnableShiftReg;
 
 	logic [2:0] ShiftCount; 
 

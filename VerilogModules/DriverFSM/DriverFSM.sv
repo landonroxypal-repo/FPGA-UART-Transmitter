@@ -14,7 +14,7 @@ typedef enum logic [2:0]
 	IncPtr,
 	Wait1s,
 	ResetPtrState
-} state;
+} driverState;
 
 
 /*
@@ -51,9 +51,9 @@ module DriverFSM #(
 	output logic TimerEnable, XMitGo, IncrementPtr, ResetPtr;
 	input [7:0] Ptr;
 
-	state CurrentState, NextState;
+	driverState CurrentState, NextState;
 
-	output state CurrentState_out, NextState_out;
+	output driverState CurrentState_out, NextState_out;
 
 	assign CurrentState_out = CurrentState;
 	assign NextState_out = NextState;
@@ -146,7 +146,7 @@ module DriverFSM_tb();
 	logic Clk, ResetN, XMitGo, TimerEnable;
 
 	logic [7:0] Ptr = 8'd0;
-	state CurrentState, NextState;
+	driverState CurrentState, NextState;
 
 	logic TxEmpty = 0;
 	logic TimerPulse = 0;

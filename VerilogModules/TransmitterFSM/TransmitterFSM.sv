@@ -15,7 +15,7 @@ typedef enum logic [2:0]
 	StopBit,
 	StartBuffer,
 	StopBuffer
-} state;
+} transmitterState;
 
 
 /*
@@ -58,9 +58,9 @@ module TransmitterFSM #(
 	input [2:0] ShiftCount;
 	output logic TimerEnable, TxOut, TxEmpty, IncrementCounter, ResetCounter, LatchShiftReg, EnableShiftReg;
 
-	state CurrentState, NextState;
+	transmitterState CurrentState, NextState;
 
-	output state CurrentState_out, NextState_out;
+	output transmitterState CurrentState_out, NextState_out;
 
 	assign CurrentState_out = CurrentState;
 	assign NextState_out = NextState;
@@ -173,7 +173,7 @@ endmodule
 module TransmitterFSM_tb();
 	logic Clk, ResetN, TimerEnable, TxOut, IncrementCounter, ResetCounter, LatchShiftReg, EnableShiftReg;
 
-	state CurrentState, NextState;
+	transmitterState CurrentState, NextState;
 
 	logic TxEmpty = 0;
 	logic TimerPulse = 0;
