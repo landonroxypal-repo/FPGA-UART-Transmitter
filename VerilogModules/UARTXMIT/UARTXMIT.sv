@@ -31,6 +31,7 @@ module UARTXMIT #(
 
 	input Clk, ResetN, XMitGo;
 	input [7:0] TxData;
+	logic [7:0] QueueContents;
 
 	output logic TxEmpty, TxOut;
 
@@ -72,13 +73,14 @@ module UARTXMIT #(
 	);
 
 	ShiftReg bitQueue (
-		.aclr(ResetN),
+		.aclr(~ResetN),
 		.clock(Clk),
 		.data(TxData),
 		.enable(1'b1),
 		.load(LatchShiftReg),
 		.shiftin(1'b0),
-		.shiftout(ShiftRegInput)
+		.shiftout(ShiftRegInput),
+		.q(QueueContents)
 	);
 
 endmodule

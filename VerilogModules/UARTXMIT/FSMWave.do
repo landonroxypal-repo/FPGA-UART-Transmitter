@@ -8,6 +8,7 @@ add wave -noupdate /UARTXMIT_tb/TxEmpty
 add wave -noupdate /UARTXMIT_tb/TxOut
 add wave -noupdate /UARTXMIT_tb/DUT/FSM/CurrentState_out
 add wave -noupdate /UARTXMIT_tb/DUT/FSM/LatchShiftReg
+add wave -noupdate -hex /UARTXMIT_tb/DUT/QueueContents
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0
