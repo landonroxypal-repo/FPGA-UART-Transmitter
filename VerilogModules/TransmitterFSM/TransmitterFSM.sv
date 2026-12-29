@@ -90,6 +90,12 @@ module TransmitterFSM #(
 				LatchShiftReg = 1;
 				EnableShiftReg = 1;
 			end
+			StartBuffer: begin
+				TxOut = 0;
+			end
+			StopBuffer: begin
+				TxOut = 1;
+			end
 			TransmitBit: begin
 				TxOut = ShiftRegInput;
 				TimerEnable = 1;
