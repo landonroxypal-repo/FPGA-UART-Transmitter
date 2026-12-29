@@ -139,6 +139,35 @@ module UARTXMIT_tb();
 		WaitCycles(3);
 		XMitGo = 0;
 
+		WaitCycles(55);
+
+		XMitGo = 1;
+		TxData = 8'h67;
+
+		WaitCycles(1);
+
+		XMitGo = 0;
+		
+		WaitCycles(55);
+		
+		XMitGo = 1;
+		TxData = 8'h67;
+
+		WaitCycles(1);
+
+		XMitGo = 0;
+
+		WaitCycles(55);
+
+		XMitGo = 1;
+		TxData = 8'h89;
+
+		WaitCycles(1);
+
+		XMitGo = 0;
+
+		WaitCycles(55);
+
 		WaitCycles(CYCLE_COUNT);
 		//  
 
