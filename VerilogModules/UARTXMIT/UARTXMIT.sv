@@ -1,0 +1,136 @@
+/*
+ * TCES 330
+ * Landon Wardle
+ * 12/27/2026
+ * UART Driver
+ */ 
+
+
+/*
+ * The UARTXMIT module
+ *
+ * Clk is the system clock
+ * ResetN is the active-low reset, forces the FSM back to Init
+ * TxData is the 8-bytes of the next data frame or the currently being transmitted data frame
+ * XMitGo tells the transmitter FSM to begin transmitting the current byte
+ * TxEmpty is asserted by the transmitter FSM when it is done transmitting the current byte
+ * TxOut is the current bit out
+ */
+
+ `timescale 1 ps / 1 ps
+module UARTXMIT #(
+	parameter int BAUD_RATE = 38_400
+	parameter int CLOCK_FREQ = 50_000_000
+) (
+	Clk,
+	ResetN,
+	TxData,
+	XMitGo,
+	TxEmpty,
+	TxOut);
+
+	input Clk, ResetN, XMitGo;
+	input [7:0] TxData;
+
+	output logic TxEmpty, TxOut;
+
+	logic TimerEnable, TimerPulse, ShiftRegInput, LatchShiftReg;
+
+	TransmitterFSM FSM (
+		.Clk(Clk), 
+		.ResetN(ResetN), 
+		.XMitGo(XMitGo),
+		.TxEmpty(TxEmpty),
+		.TimerEnable(TimerEnable),
+		.TimerPulse(TimerPulse),
+		.ShiftRegInput(ShiftRegInput),
+		.TxOut(TxOut),
+		.IncrementCounter(IncrementCounter),
+		.ResetCounter(ResetCounter),
+		.ShiftCount(ShiftCount),
+		.LatchShiftReg(LatchShiftReg),
+		// CurrentState_out,
+		// NextState_out
+	);
+
+	nBitCounter #(.n(3)) shiftCounter (
+		.Up(IncrementCounter), 
+		.Clk(Clk), 
+		.Clr(ResetCounter), 
+		.Q(ShiftCount)
+	);
+
+	Timer #(.N($floor(CLOCK_FREQ/BAUD_RATE))) baudTimer (
+		.Clk(Clk), 
+		.Enable(TimerEnable), 
+		.ClrN(ResetN), 
+		.Pulse(TimerPulse)
+	);
+
+	ShiftReg bitQueue (
+		.aclr(ResetN),
+		.clock(Clk),
+		.data(TxData),
+		.enable(1'b1),
+		.load(LatchShiftReg),
+		.shiftin(1'b0),
+		.shiftout(ShiftRegInput)
+	);
+
+endmodule
+
+module TXDriver_tb();
+	logic XMitGo, Clk, ResetN, TxEmpty;
+	logic [7:0] TxData;
+
+    localparam CLK_CYCLE_TIME = 20;
+	localparam CYCLE_COUNT = 500;
+
+    // Initialize the clock
+	always begin
+		#(CLK_CYCLE_TIME / 2) Clk = 0;
+		#(CLK_CYCLE_TIME / 2) Clk = 1;
+	end
+
+	TXDriver #(.TIMER_RELOAD_VALUE(10)) DUT (
+		.Clk(Clk),
+		.ResetN(ResetN),
+		.TxData(TxData),
+		.XMitGo(XMitGo),
+		.TxEmpty(TxEmpty)
+	);
+
+	// Wait n clock cycles
+	task automatic WaitCycles(input [31:0] n);
+		repeat (n) begin
+			@(negedge Clk);
+		end
+	endtask
+
+	initial begin
+		$timeformat(-12, 0, "", 5);
+		$display("Time\t\tClk\t\tResetN\t\tTxData\t\tXMitGo\t\tTxEmpty");
+		$monitor("%t\t\t%b\t\t%b\t\t%h\t\t%b\t\t%b",
+			$realtime, 		
+			Clk,
+			ResetN,
+			TxData,
+			XMitGo,
+			TxEmpty);
+
+		ResetN = 0;
+		TxEmpty = 1;
+
+		WaitCycles(1);
+
+		ResetN = 1;
+
+		WaitCycles(CYCLE_COUNT);
+		//  
+
+		// assert(PC_clr) 
+		// else $error("PC_clr not asserted when reset! Expected PC_clr = %b, got PC_clr = %b.", 1'b1, PC_clr);
+
+		$stop;
+	end
+endmodule
