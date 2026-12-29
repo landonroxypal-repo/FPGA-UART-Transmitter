@@ -40,7 +40,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
 
     TXDriver #(
 	    .PHRASE_SIZE(16),
-	    .TIMER_RELOAD_VALUE(50_000_000)
+	    .TIMER_RELOAD_VALUE(50) //50_000_000
     ) driver (
         .Clk(CLOCK_50),
         .ResetN(ResetN),
@@ -50,7 +50,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO);
     );
 
     UARTXMIT #(
-        .BAUD_RATE(2), //38_400
+        .BAUD_RATE(38_400),
         .CLOCK_FREQ(50_000_000)
     ) transmitter (
         .Clk(CLOCK_50),
