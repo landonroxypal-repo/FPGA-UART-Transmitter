@@ -5,5 +5,6 @@ ShiftReg	ShiftReg_inst (
 	.enable ( enable_sig ),
 	.load ( load_sig ),
 	.shiftin ( shiftin_sig ),
+	.q ( q_sig ),
 	.shiftout ( shiftout_sig )
 	);
