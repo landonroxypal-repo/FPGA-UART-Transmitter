@@ -19,10 +19,11 @@ module NByteReceiveShiftReg(Clk, Enable, ShiftIn, ResetN, Q);
     input [7:0] ShiftIn;
 
     parameter N = 6;
+    localparam N_LOG = $clog2(N * 8);
 
-    output [(N * 8 - 1):0] Q;
+    output logic [(N * 8 - 1):0] Q;
 
-    always_ff @( negedge ClrN, posedge Clk ) begin
+    always_ff @( negedge ResetN, posedge Clk ) begin
         if (!ResetN) begin
             Q <= (N_LOG)'(0); // Set Q to 0 to reset
         end else if (Enable) begin
@@ -64,11 +65,12 @@ module NByteReceiveShiftReg_tb();
 		$display("time\tClk\tEnable\ShiftIn\tResetN\tQ");
 		$monitor("%t\t%b\t%b\t%b\t%b\t%d", $time, Clk, Enable, ShiftIn, ResetN, Q);
 
-        // Reset counter to predictable state
+        // Reset reg to predictable state
         Enable = 0;
         ResetN = 0;
+        ShiftIn = 8'h00;
 
-        // Enable counter
+        // Enable reg
         WaitCycles(1);
         Enable = 1;
         ResetN = 1;

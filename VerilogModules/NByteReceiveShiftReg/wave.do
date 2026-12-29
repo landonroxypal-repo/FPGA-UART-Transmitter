@@ -2,7 +2,7 @@ onerror {resume}
 quietly WaveActivateNextPane {} 0
 add wave -noupdate /NByteReceiveShiftReg_tb/Clk
 add wave -noupdate /NByteReceiveShiftReg_tb/Enable
-add wave -noupdate /NByteReceiveShiftReg_tb/ShiftIn
+add wave -noupdate -hex /NByteReceiveShiftReg_tb/ShiftIn
 add wave -noupdate /NByteReceiveShiftReg_tb/ResetN
 add wave -noupdate -hex /NByteReceiveShiftReg_tb/Q
 TreeUpdate [SetDefaultTree]
