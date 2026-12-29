@@ -1,16 +1,12 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
-add wave -noupdate /DriverFSM_tb/Clk
-add wave -noupdate /DriverFSM_tb/ResetN
-add wave -noupdate /DriverFSM_tb/XMitGo
-add wave -noupdate /DriverFSM_tb/TxEmpty
-add wave -noupdate /DriverFSM_tb/TimerEnable
-add wave -noupdate /DriverFSM_tb/TimerPulse
-add wave -noupdate /DriverFSM_tb/IncrementPtr
-add wave -noupdate /DriverFSM_tb/ResetPtr
-add wave -noupdate -hex /DriverFSM_tb/Ptr
-add wave -noupdate /DriverFSM_tb/CurrentState
-add wave -noupdate /DriverFSM_tb/NextState
+add wave -noupdate /ReceiverFSM_tb/Clk
+add wave -noupdate /ReceiverFSM_tb/ResetN
+add wave -noupdate /ReceiverFSM_tb/UARTValid
+add wave -noupdate /ReceiverFSM_tb/UARTReady
+add wave -noupdate /ReceiverFSM_tb/LatchShiftReg
+add wave -noupdate /ReceiverFSM_tb/CurrentState
+add wave -noupdate /ReceiverFSM_tb/NextState
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0

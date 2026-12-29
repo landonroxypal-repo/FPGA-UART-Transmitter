@@ -7,7 +7,10 @@
 
 typedef enum logic [2:0] 
 { 
-	DriverInit, 
+	DriverInit,
+	Poll,
+	PopQueue,
+	LatchByte 
 } receiverState;
 
 
@@ -16,13 +19,9 @@ typedef enum logic [2:0]
  *
  * Clk is the system clock
  * ResetN is the active-low reset, forces the FSM back to DriverInit
- * XMitGo tells the transmitter FSM to begin transmitting the current byte
- * TxEmpty is asserted by the transmitter FSM when it is done transmitting the current byte
- * TimerEnable enables the 1-second timer while waiting between phrase transmissions
- * TimerPulse is asserted by the timer once the 1-second wait has elapsed
- * IncrementPtr increments the pointer into the phrase data
- * ResetPtr resets the pointer back to the start of the phrase data
- * Ptr is the current 8-bit pointer value into the phrase data, checked against PHRASE_SIZE
+ * UARTValid signal from the RS232 module when a UART byte has been received
+ * UARTReady signal to the RS232 to expose the latest received bit (pop internal queue)
+ * LatchShiftReg signal to an NByteReceiveShiftReg that Enables the register to latch in the current exposed byte from the RS232 module
  * CurrentState_out exposes the FSM's current state for observation/debug
  * NextState_out exposes the FSM's next state for observation/debug
  */
@@ -30,23 +29,17 @@ module ReceiverFSM #(
 	parameter int PHRASE_SIZE = 16
 ) (
 	Clk, 
-	ResetN, 
-	XMitGo,
-	TxEmpty,
-	TimerEnable,
-	TimerPulse,
-	IncrementPtr,
-	ResetPtr,
-	Ptr,
+	ResetN,
+	UARTValid,
+	UARTReady,
+	LatchShiftReg,
 	CurrentState_out,
 	NextState_out);
 
-	input Clk, ResetN, TxEmpty, TimerPulse;
-	output logic TimerEnable, XMitGo, IncrementPtr, ResetPtr;
-	input [7:0] Ptr;
+	input Clk, ResetN, UARTValid;
+	output logic UARTReady, LatchShiftReg;
 
 	driverState CurrentState, NextState;
-
 	output driverState CurrentState_out, NextState_out;
 
 	assign CurrentState_out = CurrentState;
@@ -54,35 +47,21 @@ module ReceiverFSM #(
 
 	always_comb begin
 		// Default signal values
-		TimerEnable = 0;
-		XMitGo = 0;
-		ResetPtr = 0;
-		IncrementPtr = 0;
+		UARTReady = 1'b0;
+		LatchShiftReg = 1'b0;
 
 		case(CurrentState)
 			DriverInit: begin
 				// No signals
-				ResetPtr = 1;
 			end
-			LoadData: begin
-				// Wait for one cycle because of input being clocked
+			Poll: begin
+				// No signals, waiting on UARTValid
 			end
-			XMitGoState: begin
-				XMitGo = 1;
+			PopQueue: begin
+				UARTReady = 1'b1;
 			end
-			Transmit: begin
-				// No signals
-			end
-			IncPtr: begin
-				// No signals
-				IncrementPtr = 1;
-			end
-			Wait1s: begin
-				TimerEnable = 1;
-			end
-			ResetPtrState: begin
-				// No Signals
-				ResetPtr = 1;
+			LatchByte: begin
+				LatchShiftReg = 1'b1;
 			end
 			default: begin
 				// Nothing
@@ -94,36 +73,17 @@ module ReceiverFSM #(
 	always_comb begin
 		if (ResetN) begin
 			case(CurrentState)
-				DriverInit: begin
-					NextState = LoadData;
+			DriverInit: NextState = Poll;
+			Poll: begin
+				if (UARTReady) begin
+					NextState = PopQueue;
+				end else begin
+					NextState = Poll;
 				end
-				LoadData: NextState = XMitGoState;
-				XMitGoState: NextState = Transmit;
-				Transmit: begin
-					if (TxEmpty) begin
-						NextState = IncPtr;
-					end else begin
-						NextState = Transmit;
-					end
-				end
-				IncPtr: begin
-					if (Ptr < PHRASE_SIZE - 1) begin
-						NextState = LoadData;
-					end else begin
-						NextState = Wait1s;
-					end
-				end
-				Wait1s: begin
-					if (TimerPulse) begin
-						NextState = ResetPtrState;
-					end else begin
-						NextState = Wait1s;
-					end
-				end
-				ResetPtrState: begin
-					NextState = LoadData;
-				end
-				default: NextState = DriverInit;
+			end
+			PopQueue: NextState = LatchByte;
+			LatchByte: NextState = Poll;
+			default: NextState = DriverInit;
 			endcase
 		end else begin
 			NextState = DriverInit;
@@ -137,15 +97,9 @@ module ReceiverFSM #(
 endmodule
 
 module DriverFSM_tb();
-	logic Clk, ResetN, XMitGo, TimerEnable;
-
-	logic [7:0] Ptr = 8'd0;
+	logic Clk, ResetN, UARTValid;
+	logic UARTReady, LatchShiftReg;
 	driverState CurrentState, NextState;
-
-	logic TxEmpty = 0;
-	logic TimerPulse = 0;
-	logic IncrementPtr = 0;
-	logic ResetPtr = 0;
 
     localparam CLK_CYCLE_TIME = 20;
 
@@ -157,14 +111,10 @@ module DriverFSM_tb();
 
 	DriverFSM DUT (
 		Clk, 
-		ResetN, 
-		XMitGo,
-		TxEmpty,
-		TimerEnable,
-		TimerPulse,
-		IncrementPtr,
-		ResetPtr,
-		Ptr,
+		ResetN,
+		UARTValid,
+		UARTReady,
+		LatchShiftReg,
 		CurrentState,
 		NextState
 	);
@@ -189,65 +139,38 @@ module DriverFSM_tb();
 
 	initial begin
 		$timeformat(-12, 0, "", 5);
-		$display("Time\tClk\tResetN\tXMitGo\tTxEmpty\tTimerEnable\tTimerPulse\tPtr\tCurrentState\tNextState");
-		$monitor("%t\t%b\t%b\t%b\t%b\t%b\t%b\t%h\t%h\t%h",
-			$realtime, 		
+		$display("Time\tClk\tResetN\tUARTValid\tUARTReady\tLatchShiftReg\tCurrentState\tNextState");
+		$monitor("%t\t%b\t%b\t%b\t%b\t%b\t%h\t%h",
+		$realtime, 		
 			Clk, 
-			ResetN, 
-			XMitGo,
-			TxEmpty,
-			TimerEnable,
-			TimerPulse,
-			Ptr,
+			ResetN,
+			UARTValid,
+			UARTReady,
+			LatchShiftReg,
 			CurrentState,
 			NextState);
 
 		// Set FSM to predictable state.
 		ResetFSM();
 
-		// Allow progression to transmit state
-		WaitCycles(10);
+		// Let FSM spin until data is available
+		WaitCycles(5);
 
-		// Simulate transmission finishing
-		TxEmpty = 1;
-
+		UARTReady = 1'b0;
 		WaitCycles(1);
-
-		TxEmpty = 0;
-
-		// Allow next transmission cycle to begin
-		WaitCycles(10);
-
-		ResetFSM();
-
-		// Exhaust transmission cycle
-		WaitCycles(1);
-
-		for (int i = 0; i < 17; i++) begin
-			WaitCycles(3);
-
-			TxEmpty = 1;
-
-			WaitCycles(1);
-
-			TxEmpty = 0;
-		end
-
-		Ptr = 8'd15;
-
-		WaitCycles(10);
-
-		TimerPulse = 1;
-
-		WaitCycles(1);
-
-		TimerPulse = 0;
+		
+		UARTReady = 0'b0;
 
 		WaitCycles(4);
-		//  
 
-		// assert(PC_clr) 
-		// else $error("PC_clr not asserted when reset! Expected PC_clr = %b, got PC_clr = %b.", 1'b1, PC_clr);
+		// Lead into reception and reset
+		UARTReady = 1'b0
+
+		WaitCycles(1);
+		// Set FSM to predictable state.
+		ResetFSM();
+
+		WaitCycles(10);
 
 		$stop;
 	end
