@@ -10,21 +10,21 @@
   *
   *
   */
-module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
-    input [9:0] SW;
-    output [3:1] GPIO;
+module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
+    inout [3:1] GPIO;
     output [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
-	input KEY0;
+	input KEY[3:0];
 	input CLOCK_50;
 	
-	output [0:0] LEDR;
+	output [9:0] LEDR;
 
-    logic SyncWire, ResetN, Reset;
+    logic SyncWire, ResetN, Reset, Rx;
     logic XMitGo, TxEmpty, TxOut;
     logic [7:0] TxData;
 
-    assign LEDR[0] = Reset;
     assign ResetN = ~Reset;
+    assign LEDR[0] = Reset;
+    assign Rx = GPIO[3];
 
     logic UARTValid, UARTReady, LatchShiftReg;
     logic [7:0] RS232Data;
@@ -32,7 +32,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX5, HEX4, HEX3, HEX2, H
 
     ButtonSynchronizer sync (
         .Clk(CLOCK_50), 
-        .bi(KEY0), 
+        .bi(KEY[0]), 
         .bo(SyncWire) 
     );
 
@@ -87,13 +87,11 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, KEY0, GPIO, HEX5, HEX4, HEX3, HEX2, H
     RS232UART Uart (
 		.clk_clk                 (CLOCK_50),                 //                                clk.clk
 		.reset_reset_n           (ResetN),           //                              reset.reset_n
-		.rs232_0_UART_RXD        (GPIO[3]),        //         rs232_0_external_interface.RXD
+		.rs232_0_UART_RXD        (Rx),        //         rs232_0_external_interface.RXD
 		.rs232_0_from_uart_ready (UARTReady), // rs232_0_avalon_data_receive_source.ready
 		.rs232_0_from_uart_data  (RS232Data),  //                                   .data
 		.rs232_0_from_uart_valid (UARTValid) //                                   .valid
     );
-
-    assign GPIO[3] = TxOut;
 
     AsciiDecoder Decoder0 (
         .Char(DisplayBus[7:0]),
