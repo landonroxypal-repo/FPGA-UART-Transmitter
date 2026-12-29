@@ -7,7 +7,7 @@
 
 typedef enum logic [2:0] 
 { 
-	Init, 
+	DriverInit, 
 	LoadData,
 	XMitGoState,
 	Transmit,
@@ -21,7 +21,7 @@ typedef enum logic [2:0]
  * The FSM for the UART driver.
  *
  * Clk is the system clock
- * ResetN is the active-low reset, forces the FSM back to Init
+ * ResetN is the active-low reset, forces the FSM back to DriverInit
  * XMitGo tells the transmitter FSM to begin transmitting the current byte
  * TxEmpty is asserted by the transmitter FSM when it is done transmitting the current byte
  * TimerEnable enables the 1-second timer while waiting between phrase transmissions
@@ -66,7 +66,7 @@ module DriverFSM #(
 		IncrementPtr = 0;
 
 		case(CurrentState)
-			Init: begin
+			DriverInit: begin
 				// No signals
 				ResetPtr = 1;
 			end
@@ -100,7 +100,7 @@ module DriverFSM #(
 	always_comb begin
 		if (ResetN) begin
 			case(CurrentState)
-				Init: begin
+				DriverInit: begin
 					NextState = LoadData;
 				end
 				LoadData: NextState = XMitGoState;
@@ -129,10 +129,10 @@ module DriverFSM #(
 				ResetPtrState: begin
 					NextState = LoadData;
 				end
-				default: NextState = Init;
+				default: NextState = DriverInit;
 			endcase
 		end else begin
-			NextState = Init;
+			NextState = DriverInit;
 		end
 	end
 

@@ -7,7 +7,7 @@
 
 typedef enum logic [2:0] 
 { 
-	Init, 
+	TransmitterInit, 
 	Idle,
 	StartBit,
 	TransmitBit,
@@ -22,7 +22,7 @@ typedef enum logic [2:0]
  * The FSM for the UART transmitter.
  *
  * Clk is the system clock
- * ResetN is the active-low reset, forces the FSM back to Init
+ * ResetN is the active-low reset, forces the FSM back to TransmitterInit
  * XMitGo is asserted by the driver FSM to start transmitting the current byte
  * TxEmpty is asserted while idle to tell the driver FSM a new byte can be loaded
  * TimerEnable enables the bit timer during the start bit, data bits, and stop bit
@@ -76,7 +76,7 @@ module TransmitterFSM #(
 		EnableShiftReg = 0;
 
 		case(CurrentState)
-			Init: begin
+			TransmitterInit: begin
 				// No signals
 				ResetCounter = 1;
 			end
@@ -119,7 +119,7 @@ module TransmitterFSM #(
 	always_comb begin
 		if (ResetN) begin
 			case(CurrentState)
-				Init: NextState = Idle;
+				TransmitterInit: NextState = Idle;
 				StartBuffer: NextState = TransmitBit;
 				StopBuffer: NextState = Idle;
 				Idle: begin
@@ -157,10 +157,10 @@ module TransmitterFSM #(
 						NextState = StopBit;
 					end
 				end
-				default: NextState = Init;
+				default: NextState = TransmitterInit;
 			endcase
 		end else begin
-			NextState = Init;
+			NextState = TransmitterInit;
 		end
 	end
 

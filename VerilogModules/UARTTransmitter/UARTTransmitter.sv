@@ -27,7 +27,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, H
     ButtonSynchronizer sync (
         .Clk(CLOCK_50), 
         .bi(KEY0), 
-        .bo(SyncWire), 
+        .bo(SyncWire) 
     );
 
     KeyFilter filter (
@@ -44,7 +44,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, H
         .ResetN(ResetN),
         .TxData(TxData),
         .XMitGo(XMitGo),
-        .TxEmpty(TxEmpty),
+        .TxEmpty(TxEmpty)
     );
 
     UARTXMIT #(
