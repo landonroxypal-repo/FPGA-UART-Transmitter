@@ -16,14 +16,14 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
 	input KEY[3:0];
 	input CLOCK_50;
 	
-	output [9:0] LEDR;
+	output [0:0] LEDR;
 
     logic SyncWire, ResetN, Reset, Rx;
     logic XMitGo, TxEmpty, TxOut;
     logic [7:0] TxData;
 
     assign ResetN = ~Reset;
-    assign LEDR[0] = Reset;
+    assign LEDR[0] = ~KEY[0];
     assign Rx = GPIO[3];
 
     logic UARTValid, UARTReady, LatchShiftReg;
@@ -95,26 +95,26 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
 
     AsciiDecoder Decoder0 (
         .Char(DisplayBus[7:0]),
-        .SEG(HEX5)
+        .SEG(HEX0)
     );
     AsciiDecoder Decoder1 (
         .Char(DisplayBus[15:8]),
-        .SEG(HEX4)
+        .SEG(HEX1)
     );
     AsciiDecoder Decoder2 (
         .Char(DisplayBus[23:16]),
-        .SEG(HEX3)
+        .SEG(HEX2)
     );
     AsciiDecoder Decoder3 (
         .Char(DisplayBus[31:24]),
-        .SEG(HEX2)
+        .SEG(HEX3)
     );
     AsciiDecoder Decoder4 (
         .Char(DisplayBus[39:32]),
-        .SEG(HEX1)
+        .SEG(HEX4)
     );
     AsciiDecoder Decoder5 (
         .Char(DisplayBus[47:40]),
-        .SEG(HEX0)
+        .SEG(HEX5)
     );
 endmodule

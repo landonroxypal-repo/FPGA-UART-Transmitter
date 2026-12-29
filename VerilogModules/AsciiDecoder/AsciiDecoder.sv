@@ -24,7 +24,7 @@ module AsciiDecoder (
 );
 
     // Glyphs are written active-HIGH as {a,b,c,d,e,f,g}, then inverted
-    localparam logic [0:6] MARKER = 7'b1001000;   // a + d
+    localparam logic [0:6] MARKER = 7'b0000000;   // a + d
 
     logic [7:0] Upper;
     logic [0:6] On;
