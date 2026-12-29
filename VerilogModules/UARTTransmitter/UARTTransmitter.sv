@@ -12,7 +12,7 @@
   */
 module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0, KEY0);
     input [9:0] SW;
-	input [0:0] KEY;
+	input KEY0;
 	input CLOCK_50;
 	
 	output [9:0] LEDR;
@@ -26,7 +26,7 @@ module UARTTransmitter(CLOCK_50, SW, LEDR, HEX6, HEX5, HEX4, HEX3, HEX2, HEX1, H
 
     ButtonSynchronizer sync (
         .Clk(CLOCK_50), 
-        .bi(KEY[0]), 
+        .bi(KEY0), 
         .bo(SyncWire), 
     );
 
