@@ -92,7 +92,7 @@ module UARTXMIT_tb();
 	logic [7:0] TxData;
 
     localparam CLK_CYCLE_TIME = 20;
-	localparam CYCLE_COUNT = 500;
+	localparam CYCLE_COUNT = 300;
 
     // Initialize the clock
 	always begin
@@ -149,7 +149,7 @@ module UARTXMIT_tb();
 		XMitGo = 0;
 		
 		WaitCycles(55);
-		
+
 		XMitGo = 1;
 		TxData = 8'h67;
 
@@ -167,6 +167,48 @@ module UARTXMIT_tb();
 		XMitGo = 0;
 
 		WaitCycles(55);
+
+		XMitGo = 1;
+		TxData = 8'h00;
+
+		WaitCycles(1);
+
+		XMitGo = 0;
+
+		WaitCycles(55);
+
+		XMitGo = 1;
+		TxData = 8'hFF;
+
+		WaitCycles(1);
+
+		XMitGo = 0;
+
+		WaitCycles(75);
+
+		XMitGo = 1;
+		TxData = 8'h67;
+
+		WaitCycles(1);
+
+		XMitGo = 0;
+
+		WaitCycles(17);
+
+		ResetN = 0;
+
+		WaitCycles(20);
+
+		ResetN = 1;
+
+		WaitCycles(3);
+
+		XMitGo = 1;
+		TxData = 8'hFA;
+
+		WaitCycles(1);
+
+		XMitGo = 0;
 
 		WaitCycles(CYCLE_COUNT);
 		//  
