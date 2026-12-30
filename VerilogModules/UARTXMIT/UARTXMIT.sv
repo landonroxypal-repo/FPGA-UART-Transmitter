@@ -27,19 +27,23 @@ module UARTXMIT #(
 	TxData,
 	XMitGo,
 	TxEmpty,
-	TxOut);
+	TxOut,
+	UseSlowBaud);
 
-	input Clk, ResetN, XMitGo;
+	input Clk, ResetN, XMitGo, UseSlowBaud;
 	input [7:0] TxData;
 	logic [7:0] QueueContents;
 
 	output logic TxEmpty, TxOut;
 
-	logic TimerEnable, TimerPulse, ShiftRegInput, LatchShiftReg, IncrementCounter, ResetCounter, EnableShiftReg;
+	logic TimerEnable, SlowTimerPulse, TimerPulse, ShiftRegInput, LatchShiftReg, IncrementCounter, ResetCounter, EnableShiftReg, CurrentTimerPulse;
 
 	logic [2:0] ShiftCount; 
 
 	localparam baudTimerReloadValue = int'(CLOCK_FREQ/BAUD_RATE) - 1'b1;
+	localparam slowBaudTimerReloadValue = int'(CLOCK_FREQ/2) - 1'b1;
+
+	assign ChosenPulse = UseSlowBaud ? SlowTimerPulse : TimerPulse;
 
 	TransmitterFSM FSM (
 		.Clk(Clk), 
@@ -47,7 +51,7 @@ module UARTXMIT #(
 		.XMitGo(XMitGo),
 		.TxEmpty(TxEmpty),
 		.TimerEnable(TimerEnable),
-		.TimerPulse(TimerPulse),
+		.TimerPulse(ChosenPulse),
 		.ShiftRegInput(ShiftRegInput),
 		.TxOut(TxOut),
 		.IncrementCounter(IncrementCounter),
@@ -72,6 +76,13 @@ module UARTXMIT #(
 		.Enable(TimerEnable), 
 		.ClrN(ResetN && TimerEnable), 
 		.Pulse(TimerPulse)
+	);
+
+	Timer #(.N(slowBaudTimerReloadValue)) slowBaudTimer (
+		.Clk(Clk), 
+		.Enable(TimerEnable), 
+		.ClrN(ResetN && TimerEnable), 
+		.Pulse(SlowTimerPulse)
 	);
 
 	ShiftReg bitQueue (

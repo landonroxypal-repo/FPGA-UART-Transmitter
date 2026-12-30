@@ -10,13 +10,14 @@
   *
   *
   */
-module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
+module UARTTransmitter(CLOCK_50, LEDR, KEY, SW, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
     inout [3:1] GPIO;
+    input [9:9] SW;
     output [0:6] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
 	input KEY[3:0];
 	input CLOCK_50;
 	
-	output [0:0] LEDR;
+	output [9:0] LEDR;
 
     localparam PHRASE_LENGTH = 28; // Hello my name is Landon    
 
@@ -26,6 +27,7 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
 
     assign ResetN = ~Reset;
     assign LEDR[0] = ~KEY[0];
+    assign LEDR[9] = SW[9];
     assign Rx = GPIO[3];
 
     logic UARTValid, UARTReady, LatchShiftReg;
@@ -65,7 +67,8 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
         .TxData(TxData),
         .XMitGo(XMitGo),
         .TxEmpty(TxEmpty),
-        .TxOut(TxOut)
+        .TxOut(TxOut),
+        .UseSlowBaud(SW[9])
     );
 
     assign GPIO[1] = TxOut;
