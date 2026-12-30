@@ -5,11 +5,20 @@
  * UART Transmitter
  */ 
 
- /*
-  * Comments here
-  *
-  *
-  */
+/*
+ * The top-level module for the UART transmitter and receiver.
+ * Repeatedly transmits the phrase stored in ROM one byte at a time, and shows the
+ * last six bytes received by the RS232 core as characters on the HEX displays.
+ *
+ * CLOCK_50 is the board's 50 MHz system clock
+ * LEDR[0] is lit while KEY[0] is held down, LEDR[9] is lit while slow baud is selected, the rest are unused
+ * KEY[0] is the active-low reset button, the reset pulse fires when it is released. KEY[3:1] are unused
+ * SW[9] selects the transmit baud rate: 0 for 38,400 baud, 1 for 2 baud (for observation/debug).
+ *     The receiver always runs at 38,400 baud, so it cannot decode the slow output
+ * GPIO[1] is the serial transmit line, driven by the transmitter
+ * GPIO[3] is the serial receive line, read by the RS232 core. GPIO[2] is unused
+ * HEX5 to HEX0 are the active-low 7-segment displays (segments a to g), HEX0 shows the newest byte
+ */
 module UARTTransmitter(CLOCK_50, LEDR, KEY, SW, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
     inout [3:1] GPIO;
     input [9:9] SW;

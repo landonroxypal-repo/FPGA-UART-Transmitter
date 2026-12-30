@@ -16,12 +16,14 @@ typedef enum logic [2:0]
 
 /*
  * The FSM for the UART buffer receiver.
+ * Waits for the RS232 module to receive a byte, then latches it and removes it from the queue.
  *
+ * PHRASE_SIZE is currently unused
  * Clk is the system clock
  * ResetN is the active-low reset, forces the FSM back to DriverInit
- * UARTValid signal from the RS232 module when a UART byte has been received
- * UARTReady signal to the RS232 to expose the latest received bit (pop internal queue)
- * LatchShiftReg signal to an NByteReceiveShiftReg that Enables the register to latch in the current exposed byte from the RS232 module
+ * UARTValid is asserted by the RS232 module while a received byte is available on its data output
+ * UARTReady tells the RS232 module to discard the current byte and expose the next one (pop internal queue)
+ * LatchShiftReg enables an NByteReceiveShiftReg to latch the current byte, on the same clock edge that it is popped
  * CurrentState_out exposes the FSM's current state for observation/debug
  * NextState_out exposes the FSM's next state for observation/debug
  */
@@ -97,6 +99,10 @@ module ReceiverFSM #(
 	end
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Simulates the RS232 module receiving a byte, then resets the FSM during a second one.
+ */
 module ReceiverFSM_tb();
 	logic Clk, ResetN, UARTValid;
 	logic UARTReady, LatchShiftReg;

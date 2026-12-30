@@ -5,6 +5,13 @@
  * UART Transmitter
  */ 
 
+/*
+ * An early, unfinished draft of the top-level module. Not part of the Quartus project,
+ * see VerilogModules/UARTTransmitter/UARTTransmitter.sv for the current version.
+ *
+ * KEY[2] is the button used for reset, the other keys are unused
+ * CLOCK_50 is the board's 50 MHz system clock
+ */
  module UARTTransmitter(KEY, CLOCK_50);
     input CLOCK_50;
     input [3:0] KEY;

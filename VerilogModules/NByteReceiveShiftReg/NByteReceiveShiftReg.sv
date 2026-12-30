@@ -2,14 +2,17 @@
  * TCES 330
  * Landon Wardle
  * 12/29/2026
- * 48-byte shift register 
+ * N-byte shift register
 */ 
 
 /*
- * Frequency divider module to power other modules.
+ * An N-byte shift register that holds the last N bytes received.
+ * Each new byte enters at Q[7:0] and pushes the older bytes toward the top of Q.
+ *
+ * N is the number of bytes to store
  *
  * Clk is the clock signal board's clock signal
- * Enable is the enable signal for the counter
+ * Enable shifts in the byte on ShiftIn at the next clock edge, otherwise Q holds its value
  * ShiftIn is an 8-bit bus of the data being shifted in
  * ResetN is a low-driven clear signal
  * Q is the current state of the shift register
@@ -34,6 +37,10 @@ module NByteReceiveShiftReg(Clk, Enable, ShiftIn, ResetN, Q);
     end
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Shifts in a sequence of different bytes, then resets the register.
+ */
 module NByteReceiveShiftReg_tb();
     logic Clk, Enable, ResetN;
     logic [7:0] ShiftIn;

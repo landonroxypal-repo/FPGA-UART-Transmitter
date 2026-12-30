@@ -40,6 +40,10 @@ module Timer(Clk, Enable, ClrN, Pulse);
     assign Pulse = (Q == N - 1);
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Checks that Pulse is only asserted on the last count of each timer cycle.
+ */
 module Timer_tb();
     logic Clk, Enable, ClrN, Pulse;
 

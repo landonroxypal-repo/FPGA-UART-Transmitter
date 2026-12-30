@@ -14,7 +14,7 @@
  * ResetN is the active-low reset, forces the FSM back to DriverInit
  * XMitGo tells the transmitter FSM to begin transmitting the current byte
  * TxEmpty is asserted by the transmitter FSM when it is done transmitting the current byte
- * TimerEnable enables the 1-second timer while waiting between phrase transmissions
+ * TimerEnable enables the 1-second timer while waiting after each transmitted byte
  * TimerPulse is asserted by the timer once the 1-second wait has elapsed
  * IncrementPtr increments the pointer into the phrase data
  * ResetPtr resets the pointer back to the start of the phrase data
@@ -143,6 +143,11 @@ module RS232DriverFSM #(
 	end
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Simulates the transmitter and timer responses to step the FSM through
+ * a full phrase, the wait after each byte, and a reset.
+ */
 module RS232DriverFSM_tb();
 	typedef enum logic [2:0] 
 	{ 

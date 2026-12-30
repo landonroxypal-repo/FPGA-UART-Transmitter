@@ -15,8 +15,10 @@
 //
 // Letters use whichever case looks best on 7 segments (e.g. 'A' and 'a' both
 // show A, 'B' and 'b' both show b). c, h, i, o, u keep separate lower-case forms.
-// Characters with no reasonable glyph show the MARKER (top + bottom bars) so a
-// received byte is never invisible.
+// Characters with no reasonable glyph show the MARKER, which is currently blank.
+//
+// Char is the 8-bit ASCII character to display
+// SEG is the active-low segment output, SEG[0] = a through SEG[6] = g
 
 module AsciiDecoder (
     input  logic [7:0] Char,

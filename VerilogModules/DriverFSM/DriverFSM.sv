@@ -142,6 +142,11 @@ module DriverFSM #(
 	end
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Simulates the transmitter and timer responses to step the FSM through
+ * a full phrase, the 1-second wait, and a reset.
+ */
 module DriverFSM_tb();
 	typedef enum logic [2:0] 
 	{ 

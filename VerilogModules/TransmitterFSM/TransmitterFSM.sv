@@ -170,6 +170,10 @@ module TransmitterFSM #(
 	end
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Simulates the timer pulses and shift count to step the FSM through one data frame.
+ */
 module TransmitterFSM_tb();
 	typedef enum logic [2:0] 
 	{ 

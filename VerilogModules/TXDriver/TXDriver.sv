@@ -8,10 +8,14 @@
 
 /*
  * The TXDriver module
+ * Reads the phrase from ROM and hands it to the transmitter one byte at a time.
  *
+ * PHRASE_SIZE is the number of bytes in the phrase
+ * TIMER_RELOAD_VALUE is the length of the driver FSM's wait in clock cycles
+ * USE_RS232_FSM selects the FSM: 1 waits after every byte (RS232DriverFSM), 0 waits after every phrase (DriverFSM)
  * Clk is the system clock
  * ResetN is the active-low reset, forces the FSM back to Init
- * TxData is the 8-bytes of the next data frame or the currently being transmitted data frame
+ * TxData is the 8 bits of the next data frame or the currently being transmitted data frame
  * XMitGo tells the transmitter FSM to begin transmitting the current byte
  * TxEmpty is asserted by the transmitter FSM when it is done transmitting the current byte
  */
@@ -88,6 +92,11 @@ module TXDriver #(
 	);
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Runs the driver with a short timer and an always-ready transmitter to
+ * observe the bytes read from ROM.
+ */
 module TXDriver_tb();
 	logic XMitGo, Clk, ResetN, TxEmpty;
 	logic [7:0] TxData;

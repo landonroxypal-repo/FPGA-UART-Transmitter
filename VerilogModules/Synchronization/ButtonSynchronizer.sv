@@ -11,6 +11,14 @@
 
 typedef enum logic [1:0] {A, B, C} stateType;
 
+/*
+ * Turns a level change on a button into a single one-cycle pulse.
+ *
+ * Clk is the system clock
+ * bi is the raw button input
+ * bo is high for one clock cycle after bi goes from low to high
+ * StateOut exposes the FSM's current state for observation/debug
+ */
 module ButtonSynchronizer( Clk, bi, bo, StateOut);
   input Clk, bi;        
   output bo;  
@@ -53,6 +61,10 @@ module ButtonSynchronizer( Clk, bi, bo, StateOut);
   end 
 endmodule
 
+/*
+ * Testbench for the above module.
+ * Drives bi high and then low so the output pulse can be checked on the waveform.
+ */
 module ButtonSynchronizer_tb;
   logic Clk, bi;        // system clock
   logic bo;             // system output 
