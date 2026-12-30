@@ -18,6 +18,8 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
 	
 	output [0:0] LEDR;
 
+    localparam PHRASE_LENGTH = 28; // Hello my name is Landon    
+
     logic SyncWire, ResetN, Reset, Rx;
     logic XMitGo, TxEmpty, TxOut;
     logic [7:0] TxData;
@@ -43,7 +45,7 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
     );
 
     TXDriver #(
-	    .PHRASE_SIZE(16),
+	    .PHRASE_SIZE(PHRASE_LENGTH),
 	    .TIMER_RELOAD_VALUE(50_000_000), // For debug: 50_000_000_000
         .USE_RS232_FSM(1'b1)
     ) driver (

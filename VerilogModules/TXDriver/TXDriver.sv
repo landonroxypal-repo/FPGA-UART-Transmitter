@@ -37,7 +37,7 @@ module TXDriver #(
 
 	generate
 		if (USE_RS232_FSM == 1'b1) begin : gen_RS232_FSM
-			RS232DriverFSM RS232FSM (
+			RS232DriverFSM #(.PHRASE_SIZE(PHRASE_SIZE)) RS232FSM (
 				.Clk(Clk), 
 				.ResetN(ResetN), 
 				.XMitGo(XMitGo),
@@ -51,7 +51,7 @@ module TXDriver #(
 				// .NextState()
 			);
 		end else begin : gen_normal_FSM
-			DriverFSM FSM (
+			DriverFSM #(.PHRASE_SIZE(PHRASE_SIZE)) FSM (
 				.Clk(Clk), 
 				.ResetN(ResetN), 
 				.XMitGo(XMitGo),
