@@ -44,7 +44,7 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
 
     TXDriver #(
 	    .PHRASE_SIZE(16),
-	    .TIMER_RELOAD_VALUE(50_000_000),
+	    .TIMER_RELOAD_VALUE(50_000_000), // For debug: 50_000_000_000
         .USE_RS232_FSM(1'b1)
     ) driver (
         .Clk(CLOCK_50),
@@ -55,7 +55,7 @@ module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, 
     );
 
     UARTXMIT #(
-        .BAUD_RATE(38_400),
+        .BAUD_RATE(38_400), // For debug: 2 
         .CLOCK_FREQ(50_000_000)
     ) transmitter (
         .Clk(CLOCK_50),
