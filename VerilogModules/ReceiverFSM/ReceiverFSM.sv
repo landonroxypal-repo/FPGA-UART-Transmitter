@@ -59,9 +59,10 @@ module ReceiverFSM #(
 			end
 			PopQueue: begin
 				UARTReady = 1'b1;
+				LatchShiftReg = 1'b1;
 			end
 			LatchByte: begin
-				LatchShiftReg = 1'b1;
+				// No signals, gives UARTValid a cycle to update
 			end
 			default: begin
 				// Nothing

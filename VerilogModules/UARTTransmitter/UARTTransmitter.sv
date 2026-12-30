@@ -12,7 +12,7 @@
   */
 module UARTTransmitter(CLOCK_50, LEDR, KEY, GPIO, HEX5, HEX4, HEX3, HEX2, HEX1, HEX0);
     inout [3:1] GPIO;
-    output [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
+    output [0:6] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0;
 	input KEY[3:0];
 	input CLOCK_50;
 	
