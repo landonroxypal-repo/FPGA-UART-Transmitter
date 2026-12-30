@@ -3,10 +3,11 @@
  * Robert Cromer, Landon Wardle, Jenny Sheng
  * 6/4/2026
  * Moore State Machine design of the Button Synchronizer
- * register continuous input to be one clcok cycle
+ * register continuous input to be one clock cycle
  * using enumeration. 
  *
- * NOTE: Inverts button logic to active high!
+ * NOTE: Does not invert the button logic! The output pulse is active high and
+ * fires when bi goes from low to high, so an active-low button pulses on release.
  */ 
 
 typedef enum logic [1:0] {A, B, C} stateType;

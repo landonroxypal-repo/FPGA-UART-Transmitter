@@ -15,7 +15,7 @@
 //
 // Letters use whichever case looks best on 7 segments (e.g. 'A' and 'a' both
 // show A, 'B' and 'b' both show b). c, h, i, o, u keep separate lower-case forms.
-// Characters with no reasonable glyph show the MARKER, which is currently blank.
+// Characters with no reasonable glyph show the MARKER, which is blank.
 //
 // Char is the 8-bit ASCII character to display
 // SEG is the active-low segment output, SEG[0] = a through SEG[6] = g
@@ -26,7 +26,7 @@ module AsciiDecoder (
 );
 
     // Glyphs are written active-HIGH as {a,b,c,d,e,f,g}, then inverted
-    localparam logic [0:6] MARKER = 7'b0000000;   // a + d
+    localparam logic [0:6] MARKER = 7'b0000000;   // blank, all segments off
 
     logic [7:0] Upper;
     logic [0:6] On;
@@ -164,11 +164,11 @@ module AsciiDecoder_tb;
         expect_hex("A", 10); expect_hex("B", 11); expect_hex("C", 12);
         expect_hex("D", 13); expect_hex("E", 14); expect_hex("F", 15);
 
-        // Non-printable bytes show the marker
+        // Non-printable bytes show the marker (blank)
         Char = 8'h01; #1;
-        if (SEG !== ~7'b1001000) begin $error("0x01 is not the marker"); errors++; end
+        if (SEG !== ~7'b0000000) begin $error("0x01 is not the marker"); errors++; end
         Char = 8'h0A; #1;
-        if (SEG !== ~7'b1001000) begin $error("0x0A is not the marker"); errors++; end
+        if (SEG !== ~7'b0000000) begin $error("0x0A is not the marker"); errors++; end
 
         // Case folding: 'a' == 'A', but 'c' != 'C'
         Char = "a"; #1; Saved = SEG; Char = "A"; #1;
